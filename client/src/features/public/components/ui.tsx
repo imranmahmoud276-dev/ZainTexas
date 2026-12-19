@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
+import { fetchActivePromotions } from '../api/publicApi'
 import type { Locale } from '../locale'
-import { promotions } from '../data/publicContent'
+import { useLoad } from '../useLoad'
 
 /** Small UI pieces from the Figma Make design. Styles live in ../public-site.css. */
 
@@ -183,21 +184,24 @@ export function BookCover({ n, title, author }: { n: number; title: string; auth
 
 export function PromoCarousel({ locale }: { locale: Locale }) {
   const [active, setActive] = useState(0)
-  if (promotions.length === 0) return null
-  const p = promotions[active]
+  const { state } = useLoad(fetchActivePromotions)
+  const list = state.status === 'ready' ? state.data : []
+  if (list.length === 0) return null
+  const safeIndex = active % list.length
+  const p = list[safeIndex]
   const am = locale === 'AM'
   return (
-    <div className={`promo-carousel promo-slide-${active % 3}`}>
+    <div className={`promo-carousel promo-slide-${safeIndex % 3}`}>
       <p>PROMOTION · ማስታወቂያ</p>
       <h2>{am ? p.titleAm : p.title}</h2>
       <span>{am ? p.textAm : p.text}</span>
       <small>{am ? p.whenAm : p.when}</small>
       <div>
-        {promotions.map((promo, i) => (
+        {list.map((promo, i) => (
           <button
             type="button"
             aria-label={`Promotion ${i + 1}`}
-            className={i === active ? 'active' : ''}
+            className={i === safeIndex ? 'active' : ''}
             onClick={() => setActive(i)}
             key={promo.id}
           />

@@ -1,10 +1,22 @@
+import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import { Badge, Button, Icon } from '../components/ui'
-import { upcomingEvents, type PublicEvent } from '../data/publicContent'
+import { fetchEvent } from '../api/publicApi'
+import { Badge, Button, ErrorCard, Icon, LoadingCard } from '../components/ui'
+import type { PublicEvent } from '../data/publicContent'
 
 const MONTHS: Record<string, string> = {
-  JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06',
-  JUL: '07', AUG: '08', SEP: '09', OCT: '10', NOV: '11', DEC: '12',
+  JAN: '01',
+  FEB: '02',
+  MAR: '03',
+  APR: '04',
+  MAY: '05',
+  JUN: '06',
+  JUL: '07',
+  AUG: '08',
+  SEP: '09',
+  OCT: '10',
+  NOV: '11',
+  DEC: '12',
 }
 
 /** Google Calendar link built from the event's date and start time (Addis Ababa time). */
@@ -25,12 +37,54 @@ function calendarUrl(e: PublicEvent) {
   return `https://calendar.google.com/calendar/render?${params}`
 }
 
-export default function EventDetailPage() {
-  const { eventId } = useParams()
+type DetailState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'not-found' }
+  | { status: 'ready'; data: PublicEvent }
+
+function EventDetailContent({ eventId }: { eventId: string }) {
   const navigate = useNavigate()
-  const index = upcomingEvents.findIndex((e) => e.id === eventId)
-  if (index === -1) return <Navigate to="/events" replace />
-  const e = upcomingEvents[index]
+  const [state, setState] = useState<DetailState>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchEvent(eventId).then(
+      (ev) => {
+        if (cancelled) return
+        setState(ev ? { status: 'ready', data: ev } : { status: 'not-found' })
+      },
+      () => !cancelled && setState({ status: 'error' }),
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [eventId, attempt])
+
+  if (state.status === 'not-found') return <Navigate to="/events" replace />
+  if (state.status === 'loading') {
+    return (
+      <div className="public-wrap public-page">
+        <LoadingCard />
+      </div>
+    )
+  }
+  if (state.status === 'error') {
+    return (
+      <div className="public-wrap public-page">
+        <ErrorCard
+          title="Couldn’t load event"
+          onRetry={() => {
+            setState({ status: 'loading' })
+            setAttempt((a) => a + 1)
+          }}
+        />
+      </div>
+    )
+  }
+
+  const e = state.data
 
   const share = () => {
     const url = window.location.href
@@ -44,7 +98,7 @@ export default function EventDetailPage() {
         ← All events
       </button>
       <div className="public-event-detail">
-        <div className={`event-cover event-photo-${index % 3}`}>
+        <div className="event-cover event-photo-0">
           <span>
             <b>{e.day}</b>
             {e.month}
@@ -85,4 +139,10 @@ export default function EventDetailPage() {
       </div>
     </div>
   )
+}
+
+export default function EventDetailPage() {
+  const { eventId } = useParams()
+  if (!eventId) return <Navigate to="/events" replace />
+  return <EventDetailContent key={eventId} eventId={eventId} />
 }

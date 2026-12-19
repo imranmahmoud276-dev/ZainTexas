@@ -1,14 +1,17 @@
 import { useNavigate } from 'react-router-dom'
-import { upcomingEvents } from '../data/publicContent'
+import { fetchUpcomingEvents } from '../api/publicApi'
+import type { PublicEvent } from '../data/publicContent'
 import { useLocale } from '../locale'
-import { Badge, Icon } from './ui'
+import { useLoad } from '../useLoad'
+import { Badge, ErrorCard, Icon, LoadingCard } from './ui'
 
-export default function EventGrid() {
+function EventCards({ events }: { events: PublicEvent[] }) {
   const { locale } = useLocale()
   const navigate = useNavigate()
+
   return (
     <div className="public-events-grid">
-      {upcomingEvents.map((e, i) => (
+      {events.map((e, i) => (
         <article key={e.id}>
           <div className={`event-photo event-photo-${i % 3}`}>
             <span>
@@ -29,4 +32,16 @@ export default function EventGrid() {
       ))}
     </div>
   )
+}
+
+function LoadedEventGrid() {
+  const { state, retry } = useLoad(fetchUpcomingEvents)
+  if (state.status === 'loading') return <LoadingCard />
+  if (state.status === 'error') return <ErrorCard title="Couldn’t load events" onRetry={retry} />
+  return <EventCards events={state.data} />
+}
+
+export default function EventGrid({ events }: { events?: PublicEvent[] }) {
+  if (events) return <EventCards events={events} />
+  return <LoadedEventGrid />
 }

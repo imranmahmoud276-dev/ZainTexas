@@ -13,3 +13,90 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// ============================================================================
+// Public site content (Books, Events, Promotions)
+// Phase 1 POS tables (User, Product, Order, OrderItem, Expense, AuditLog)
+// will be added in a later migration.
+// ============================================================================
+
+enum BookLanguage {
+  ENGLISH
+  AMHARIC
+  OTHER
+}
+
+enum DigitalFormat {
+  PDF
+  EPUB
+}
+
+model BookCategory {
+  id            String   @id @default(uuid())
+  name          String   @unique
+  nameAm        String?
+  description   String?
+  descriptionAm String?
+  books         Book[]
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model Book {
+  id            String         @id @default(uuid())
+  title         String
+  titleAm       String?
+  author        String
+  description   String
+  descriptionAm String?
+  language      BookLanguage   @default(ENGLISH)
+  categoryId    String
+  category      BookCategory   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  copies        Int            @default(1)
+  coverUrl      String?
+  digitalFormat DigitalFormat?
+  digitalUrl    String?
+  digitalSizeKb Int?
+  active        Boolean        @default(true)
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([categoryId])
+  @@index([active])
+}
+
+model Event {
+  id            String    @id @default(uuid())
+  slug          String    @unique
+  title         String
+  titleAm       String
+  description   String
+  descriptionAm String
+  startsAt      DateTime  @db.Timestamptz(3)
+  endsAt        DateTime? @db.Timestamptz(3)
+  paid          Boolean   @default(false)
+  /// Entry price in integer santim (0 = free entry; 10000 = 100.00 ETB)
+  entryPrice    Int       @default(0)
+  imageUrl      String?
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([active, startsAt])
+}
+
+model Promotion {
+  id          String   @id @default(uuid())
+  title       String
+  titleAm     String
+  text        String
+  textAm      String
+  whenLabel   String
+  whenLabelAm String
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([active, sortOrder])
+}

@@ -1,41 +1,46 @@
-import { randomUUID } from 'node:crypto'
+import type { Book as PrismaBook, BookCategory as PrismaBookCategory, BookLanguage } from '../../generated/prisma/client'
+import { prisma } from '../../shared/config/prisma'
 import type { Book, BookCategory, BookUpdate, NewBook } from './books.types'
 
-/**
- * In-memory store until a Book model exists in schema.prisma (owned by Imran).
- * Data resets when the server restarts.
- */
-const now = () => new Date().toISOString()
+type BookWithCategory = PrismaBook & { category: PrismaBookCategory }
 
-const books: Book[] = [
-  {
-    id: 'b1',
-    title: 'Fikir Eske Mekabir',
-    titleAm: 'ፍቅር እስከ መቃብር',
-    author: 'Haddis Alemayehu',
-    description: 'A classic Ethiopian novel about love, class and tradition in Gojjam.',
-    descriptionAm: 'በጎጃም ስለ ፍቅር፣ መደብና ባህል የሚተርክ የኢትዮጵያ ክላሲክ ልቦለድ።',
-    language: 'Amharic',
-    category: 'Fiction',
-    copies: 2,
-    active: true,
-    createdAt: now(),
-    updatedAt: now(),
-  },
-  {
-    id: 'b2',
-    title: 'The Coffee Book',
-    author: 'Nina Luttinger & Gregory Dicum',
-    description: 'The history of coffee from Ethiopian origins to the modern cup.',
-    language: 'English',
-    category: 'Coffee',
-    copies: 1,
-    digitalFile: { format: 'PDF', url: 'https://example.com/the-coffee-book.pdf', sizeKb: 2400 },
-    active: true,
-    createdAt: now(),
-    updatedAt: now(),
-  },
-]
+const LANGUAGE_TO_PRISMA: Record<Book['language'], BookLanguage> = {
+  English: 'ENGLISH',
+  Amharic: 'AMHARIC',
+  Other: 'OTHER',
+}
+
+const LANGUAGE_FROM_PRISMA: Record<BookLanguage, Book['language']> = {
+  ENGLISH: 'English',
+  AMHARIC: 'Amharic',
+  OTHER: 'Other',
+}
+
+function toBookDto(row: BookWithCategory): Book {
+  return {
+    id: row.id,
+    title: row.title,
+    titleAm: row.titleAm ?? undefined,
+    author: row.author,
+    description: row.description,
+    descriptionAm: row.descriptionAm ?? undefined,
+    language: LANGUAGE_FROM_PRISMA[row.language],
+    category: row.category.name,
+    copies: row.copies,
+    coverUrl: row.coverUrl ?? undefined,
+    digitalFile:
+      row.digitalFormat && row.digitalUrl
+        ? {
+            format: row.digitalFormat,
+            url: row.digitalUrl,
+            sizeKb: row.digitalSizeKb ?? undefined,
+          }
+        : undefined,
+    active: row.active,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
 
 export interface BookFilter {
   search?: string
@@ -43,42 +48,111 @@ export interface BookFilter {
   includeInactive?: boolean
 }
 
-const categories: BookCategory[] = [
-  { id: 'c1', name: 'Fiction', createdAt: now(), updatedAt: now() },
-  { id: 'c2', name: 'Coffee', createdAt: now(), updatedAt: now() },
-]
-
-export function listBookCategories(): BookCategory[] {
-  return categories
+export async function listBookCategories(): Promise<BookCategory[]> {
+  const rows = await prisma.bookCategory.findMany({ orderBy: { name: 'asc' } })
+  return rows.map((c) => ({
+    id: c.id,
+    name: c.name,
+    nameAm: c.nameAm ?? undefined,
+    description: c.description ?? undefined,
+    descriptionAm: c.descriptionAm ?? undefined,
+    createdAt: c.createdAt.toISOString(),
+    updatedAt: c.updatedAt.toISOString(),
+  }))
 }
 
-export function listBooks(filter: BookFilter = {}): Book[] {
-  const q = filter.search?.trim().toLowerCase()
-  return books.filter((b) => {
-    if (!filter.includeInactive && !b.active) return false
-    if (filter.category && b.category !== filter.category) return false
-    if (q) {
-      const haystack = [b.title, b.titleAm, b.author].filter(Boolean).join(' ').toLowerCase()
-      if (!haystack.includes(q)) return false
-    }
-    return true
+export async function listBooks(filter: BookFilter = {}): Promise<Book[]> {
+  const q = filter.search?.trim()
+  const rows = await prisma.book.findMany({
+    where: {
+      ...(filter.includeInactive ? {} : { active: true }),
+      ...(filter.category ? { category: { name: filter.category } } : {}),
+      ...(q
+        ? {
+            OR: [
+              { title: { contains: q, mode: 'insensitive' } },
+              { titleAm: { contains: q, mode: 'insensitive' } },
+              { author: { contains: q, mode: 'insensitive' } },
+            ],
+          }
+        : {}),
+    },
+    include: { category: true },
+    orderBy: { createdAt: 'asc' },
   })
+  return rows.map(toBookDto)
 }
 
-export function getBook(id: string): Book | undefined {
-  return books.find((b) => b.id === id)
+export async function getBook(id: string): Promise<Book | undefined> {
+  const row = await prisma.book.findUnique({
+    where: { id },
+    include: { category: true },
+  })
+  return row ? toBookDto(row) : undefined
 }
 
-export function createBook(input: NewBook): Book {
-  const book: Book = { ...input, id: randomUUID(), active: true, createdAt: now(), updatedAt: now() }
-  books.push(book)
-  return book
+export async function createBook(input: NewBook): Promise<Book> {
+  const row = await prisma.book.create({
+    data: {
+      title: input.title,
+      titleAm: input.titleAm ?? null,
+      author: input.author,
+      description: input.description,
+      descriptionAm: input.descriptionAm ?? null,
+      language: LANGUAGE_TO_PRISMA[input.language],
+      category: {
+        connectOrCreate: {
+          where: { name: input.category },
+          create: { name: input.category },
+        },
+      },
+      copies: input.copies,
+      coverUrl: input.coverUrl ?? null,
+      digitalFormat: input.digitalFile?.format ?? null,
+      digitalUrl: input.digitalFile?.url ?? null,
+      digitalSizeKb: input.digitalFile?.sizeKb ?? null,
+    },
+    include: { category: true },
+  })
+  return toBookDto(row)
 }
 
 /** Soft-deactivate by sending { active: false }; books are never hard-deleted. */
-export function updateBook(id: string, changes: BookUpdate): Book | undefined {
-  const book = getBook(id)
-  if (!book) return undefined
-  Object.assign(book, changes, { updatedAt: now() })
-  return book
+export async function updateBook(id: string, changes: BookUpdate): Promise<Book | undefined> {
+  const existing = await prisma.book.findUnique({ where: { id } })
+  if (!existing) return undefined
+
+  const row = await prisma.book.update({
+    where: { id },
+    data: {
+      ...(changes.title !== undefined ? { title: changes.title } : {}),
+      ...('titleAm' in changes ? { titleAm: changes.titleAm ?? null } : {}),
+      ...(changes.author !== undefined ? { author: changes.author } : {}),
+      ...(changes.description !== undefined ? { description: changes.description } : {}),
+      ...('descriptionAm' in changes ? { descriptionAm: changes.descriptionAm ?? null } : {}),
+      ...(changes.language !== undefined ? { language: LANGUAGE_TO_PRISMA[changes.language] } : {}),
+      ...(changes.category !== undefined
+        ? {
+            category: {
+              connectOrCreate: {
+                where: { name: changes.category },
+                create: { name: changes.category },
+              },
+            },
+          }
+        : {}),
+      ...(changes.copies !== undefined ? { copies: changes.copies } : {}),
+      ...('coverUrl' in changes ? { coverUrl: changes.coverUrl ?? null } : {}),
+      ...('digitalFile' in changes
+        ? {
+            digitalFormat: changes.digitalFile?.format ?? null,
+            digitalUrl: changes.digitalFile?.url ?? null,
+            digitalSizeKb: changes.digitalFile?.sizeKb ?? null,
+          }
+        : {}),
+      ...(changes.active !== undefined ? { active: changes.active } : {}),
+    },
+    include: { category: true },
+  })
+  return toBookDto(row)
 }

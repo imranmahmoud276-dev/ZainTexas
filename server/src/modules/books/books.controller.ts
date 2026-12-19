@@ -77,41 +77,41 @@ function parseBook(body: Body, partial: boolean): { data: BookUpdate; errors: st
 }
 
 /** Public: active books only. */
-export function list(req: Request, res: Response) {
+export async function list(req: Request, res: Response) {
   const { search, category } = req.query
   res.json(
-    service.listBooks({
+    await service.listBooks({
       search: typeof search === 'string' ? search : undefined,
       category: typeof category === 'string' ? category : undefined,
     }),
   )
 }
 
-export function getOne(req: Request<{ id: string }>, res: Response) {
-  const book = service.getBook(req.params.id)
+export async function getOne(req: Request<{ id: string }>, res: Response) {
+  const book = await service.getBook(req.params.id)
   if (!book || !book.active) return res.status(404).json({ error: 'Book not found' })
   res.json(book)
 }
 
-export function create(req: Request, res: Response) {
+export async function create(req: Request, res: Response) {
   const { data, errors } = parseBook(req.body ?? {}, false)
   if (errors.length) return res.status(400).json({ errors })
-  res.status(201).json(service.createBook(data as NewBook))
+  res.status(201).json(await service.createBook(data as NewBook))
 }
 
-export function update(req: Request<{ id: string }>, res: Response) {
+export async function update(req: Request<{ id: string }>, res: Response) {
   const { data, errors } = parseBook(req.body ?? {}, true)
   if (errors.length) return res.status(400).json({ errors })
-  const book = service.updateBook(req.params.id, data)
+  const book = await service.updateBook(req.params.id, data)
   if (!book) return res.status(404).json({ error: 'Book not found' })
   res.json(book)
 }
 
 /** Owner only: every book, including hidden ones (active: false). */
-export function listAdmin(_req: Request, res: Response) {
-  res.json(service.listBooks({ includeInactive: true }))
+export async function listAdmin(_req: Request, res: Response) {
+  res.json(await service.listBooks({ includeInactive: true }))
 }
 
-export function listCategories(_req: Request, res: Response) {
-  res.json(service.listBookCategories())
+export async function listCategories(_req: Request, res: Response) {
+  res.json(await service.listBookCategories())
 }
