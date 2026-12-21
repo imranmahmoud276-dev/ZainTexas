@@ -1,4 +1,5 @@
 import { Router, type RequestHandler } from 'express'
+import { requireAuth, requireRole } from '../../shared/middleware/auth'
 import * as controller from './books.controller'
 
 /**
@@ -7,14 +8,9 @@ import * as controller from './books.controller'
  * Access levels:
  * - PUBLIC (no login): GET /, GET /categories, GET /:id. Active books only.
  * - OWNER only:        GET /admin (includes hidden books), POST /, PATCH /:id.
- *
- * TODO when Imran adds server/src/shared/middleware/auth.ts:
- *   import { requireAuth, requireRole } from '../../shared/middleware/auth'
- *   and replace ownerOnly below with: [requireAuth, requireRole('OWNER')]
- * Do NOT put requireAuth on the whole router, or the public routes break.
  */
 const booksRouter = Router()
-const ownerOnly: RequestHandler[] = [] // TODO: [requireAuth, requireRole('OWNER')]
+const ownerOnly: RequestHandler[] = [requireAuth, requireRole('OWNER')]
 
 // Public. Fixed paths go above '/:id', or '/:id' swallows them.
 booksRouter.get('/', controller.list)

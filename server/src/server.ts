@@ -1,8 +1,10 @@
 import 'dotenv/config'
 import express, { type NextFunction, type Request, type Response } from 'express'
 import cors from 'cors'
+import { authRouter } from './modules/auth'
 import { booksRouter } from './modules/books'
 import { eventsRouter, promotionsRouter } from './modules/public'
+import { usersRouter } from './modules/users'
 
 const app = express()
 
@@ -13,6 +15,8 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true })
 })
 
+app.use('/api/auth', authRouter)
+app.use('/api/users', usersRouter)
 app.use('/api/books', booksRouter)
 app.use('/api/events', eventsRouter)
 app.use('/api/promotions', promotionsRouter)

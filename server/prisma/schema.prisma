@@ -16,8 +16,6 @@ datasource db {
 
 // ============================================================================
 // Public site content (Books, Events, Promotions)
-// Phase 1 POS tables (User, Product, Order, OrderItem, Expense, AuditLog)
-// will be added in a later migration.
 // ============================================================================
 
 enum BookLanguage {
@@ -99,4 +97,183 @@ model Promotion {
   updatedAt   DateTime @updatedAt @db.Timestamptz(3)
 
   @@index([active, sortOrder])
+}
+
+// ============================================================================
+// Phase 1 POS & Business Management
+// All money fields use integer santim (1 ETB = 100 santim; e.g. 5000 = 50.00 ETB).
+// All timestamps are UTC timestamptz; business day boundaries use Africa/Addis_Ababa.
+// ============================================================================
+
+enum Role {
+  OWNER
+  EMPLOYEE
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  DISABLED
+}
+
+enum ProductCategory {
+  HOT_DRINKS
+  DAIRY
+  SNACKS
+  BOTTLED
+}
+
+enum ProductBadge {
+  POPULAR
+  NEW
+}
+
+enum PaymentMethod {
+  CASH
+  TELEBIRR
+  BANK
+}
+
+enum OrderStatus {
+  COMPLETED
+  VOIDED
+}
+
+enum ExpenseCategory {
+  RENT
+  SALARIES
+  MILK
+  SUPPLIES
+  REPAIRS
+  UTILITIES
+  OTHER
+}
+
+enum ExpenseStatus {
+  COMPLETED
+  VOIDED
+}
+
+model User {
+  id             String     @id @default(uuid())
+  name           String
+  username       String     @unique
+  phone          String?    @unique
+  passwordHash   String
+  role           Role       @default(EMPLOYEE)
+  status         UserStatus @default(PENDING)
+  active         Boolean    @default(true)
+  /// Increment on deactivation or password reset to revoke existing JWTs immediately.
+  tokenVersion   Int        @default(0)
+  orders         Order[]    @relation("OrderEmployee")
+  voidedOrders   Order[]    @relation("OrderVoidedBy")
+  expenses       Expense[]  @relation("ExpenseEmployee")
+  voidedExpenses Expense[]  @relation("ExpenseVoidedBy")
+  auditLogs      AuditLog[]
+  createdAt      DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime   @updatedAt @db.Timestamptz(3)
+
+  @@index([active])
+}
+
+model Product {
+  id               String          @id @default(uuid())
+  name             String
+  nameAm           String
+  category         ProductCategory
+  /// Selling price in integer santim (5000 = 50.00 ETB)
+  priceSantim      Int
+  description      String          @default("")
+  descriptionAm    String          @default("")
+  badge            ProductBadge?
+  featured         Boolean         @default(false)
+  showOnPublicMenu Boolean         @default(true)
+  sortOrder        Int             @default(0)
+  active           Boolean         @default(true)
+  orderItems       OrderItem[]
+  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([active, category, sortOrder])
+  @@index([active, showOnPublicMenu])
+}
+
+model Order {
+  /// Client-generated UUID for idempotency (prevents duplicate saves on double tap).
+  id            String        @id @default(uuid())
+  orderNumber   Int           @unique @default(autoincrement())
+  employeeId    String
+  employee      User          @relation("OrderEmployee", fields: [employeeId], references: [id], onDelete: Restrict)
+  paymentMethod PaymentMethod
+  /// Server-calculated total in integer santim.
+  totalSantim   Int
+  status        OrderStatus   @default(COMPLETED)
+  voidedAt      DateTime?     @db.Timestamptz(3)
+  voidedById    String?
+  voidedBy      User?         @relation("OrderVoidedBy", fields: [voidedById], references: [id], onDelete: Restrict)
+  voidReason    String?
+  items         OrderItem[]
+  createdAt     DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@index([employeeId, createdAt])
+  @@index([status, createdAt])
+  @@index([paymentMethod, createdAt])
+}
+
+model OrderItem {
+  id                    String  @id @default(uuid())
+  orderId               String
+  order                 Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId             String
+  product               Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  productNameSnapshot   String
+  productNameAmSnapshot String
+  unitPriceSantim       Int
+  quantity              Int
+  lineTotalSantim       Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Expense {
+  id            String          @id @default(uuid())
+  category      ExpenseCategory
+  description   String
+  amountSantim  Int
+  paymentMethod PaymentMethod
+  expenseDate   DateTime        @db.Timestamptz(3)
+  employeeId    String
+  employee      User            @relation("ExpenseEmployee", fields: [employeeId], references: [id], onDelete: Restrict)
+  status        ExpenseStatus   @default(COMPLETED)
+  voidedAt      DateTime?       @db.Timestamptz(3)
+  voidedById    String?
+  voidedBy      User?           @relation("ExpenseVoidedBy", fields: [voidedById], references: [id], onDelete: Restrict)
+  voidReason    String?
+  createdAt     DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([expenseDate])
+  @@index([category, expenseDate])
+  @@index([employeeId])
+  @@index([status, expenseDate])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  action    String
+  entity    String
+  entityId  String
+  before    Json?
+  after     Json?
+  note      String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([entity, entityId])
+  @@index([userId, createdAt])
+  @@index([createdAt])
 }

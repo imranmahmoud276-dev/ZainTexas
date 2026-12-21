@@ -1,4 +1,5 @@
 import 'dotenv/config'
+import bcrypt from 'bcryptjs'
 import { prisma, pool } from '../src/shared/config/prisma'
 
 async function main() {
@@ -231,7 +232,145 @@ async function main() {
     })
   }
 
-  console.log('Seeded book categories, books, events, and promotions.')
+  // Dev-only sample accounts (change or disable before production).
+  const ownerPassword = process.env.SEED_OWNER_PASSWORD || 'OwnerDev123!'
+  const staffPassword = process.env.SEED_STAFF_PASSWORD || 'StaffDev123!'
+
+  const [ownerHash, staffHash] = await Promise.all([
+    bcrypt.hash(ownerPassword, 10),
+    bcrypt.hash(staffPassword, 10),
+  ])
+
+  await prisma.user.upsert({
+    where: { username: 'owner' },
+    update: { name: 'Shop Owner', role: 'OWNER', status: 'ACTIVE', active: true },
+    create: {
+      name: 'Shop Owner',
+      username: 'owner',
+      phone: '0911000001',
+      passwordHash: ownerHash,
+      role: 'OWNER',
+      status: 'ACTIVE',
+      active: true,
+    },
+  })
+
+  await prisma.user.upsert({
+    where: { username: 'staff' },
+    update: { name: 'Counter Staff', role: 'EMPLOYEE', status: 'ACTIVE', active: true },
+    create: {
+      name: 'Counter Staff',
+      username: 'staff',
+      phone: '0911000002',
+      passwordHash: staffHash,
+      role: 'EMPLOYEE',
+      status: 'ACTIVE',
+      active: true,
+    },
+  })
+
+  const seedProducts = [
+    {
+      id: '00000000-0000-4000-8000-000000000301',
+      name: 'Macchiato',
+      nameAm: 'ማኪያቶ',
+      category: 'HOT_DRINKS' as const,
+      priceSantim: 4000,
+      description: 'Espresso softened with fresh steamed milk.',
+      descriptionAm: 'በትኩስ ወተት የለሰለሰ ኤስፕሬሶ።',
+      badge: 'POPULAR' as const,
+      featured: true,
+      sortOrder: 1,
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000302',
+      name: 'Special Tea',
+      nameAm: 'ልዩ ሻይ',
+      category: 'HOT_DRINKS' as const,
+      priceSantim: 3000,
+      description: 'Fragrant tea blended with warming spices.',
+      descriptionAm: 'በሙቅ ቅመማ ቅመም የተዘጋጀ ሽቶ ያለው ሻይ።',
+      featured: true,
+      sortOrder: 2,
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000303',
+      name: 'Cappuccino',
+      nameAm: 'ካፑቺኖ',
+      category: 'HOT_DRINKS' as const,
+      priceSantim: 5500,
+      description: 'Espresso crowned with a generous milk foam.',
+      descriptionAm: 'ኤስፕሬሶ ከበለጸገ የወተት አረፋ ጋር።',
+      featured: false,
+      sortOrder: 3,
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000304',
+      name: 'Black Coffee',
+      nameAm: 'ጥቁር ቡና',
+      category: 'HOT_DRINKS' as const,
+      priceSantim: 3000,
+      description: 'Bold, smooth and freshly brewed to order.',
+      descriptionAm: 'ጠንካራ፣ ለስላሳ እና አዲስ የተፈላ።',
+      featured: false,
+      sortOrder: 4,
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000305',
+      name: 'Fresh Milk',
+      nameAm: 'ትኩስ ወተት',
+      category: 'DAIRY' as const,
+      priceSantim: 4500,
+      description: 'Fresh from nearby farms and served every day.',
+      descriptionAm: 'በየቀኑ ከአካባቢው ትኩስ የሚቀርብ።',
+      featured: true,
+      sortOrder: 5,
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000306',
+      name: 'Milk Shake',
+      nameAm: 'የወተት ሼክ',
+      category: 'DAIRY' as const,
+      priceSantim: 7000,
+      description: 'A cool, creamy blend made with fresh milk.',
+      descriptionAm: 'በትኩስ ወተት የተዘጋጀ ቀዝቃዛ መጠጥ።',
+      badge: 'NEW' as const,
+      featured: false,
+      sortOrder: 6,
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000307',
+      name: 'Cheese Cake',
+      nameAm: 'አይብ ኬክ',
+      category: 'SNACKS' as const,
+      priceSantim: 6500,
+      description: 'Silky, lightly sweet and perfect with coffee.',
+      descriptionAm: 'ለስላሳ እና ጣፋጭ አይብ ኬክ።',
+      featured: false,
+      sortOrder: 7,
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000308',
+      name: 'Sambusa',
+      nameAm: 'ሳምቡሳ',
+      category: 'SNACKS' as const,
+      priceSantim: 2500,
+      description: 'Warm, crisp and freshly prepared each day.',
+      descriptionAm: 'ትኩስ፣ ጥርት ያለ እና በየቀኑ የሚዘጋጅ።',
+      featured: true,
+      sortOrder: 8,
+    },
+  ]
+
+  for (const prod of seedProducts) {
+    await prisma.product.upsert({
+      where: { id: prod.id },
+      update: prod,
+      create: prod,
+    })
+  }
+
+  console.log('Seeded book categories, books, events, promotions, users, and products.')
 }
 
 main()
