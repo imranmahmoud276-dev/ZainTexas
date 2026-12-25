@@ -233,7 +233,7 @@ async function main() {
   }
 
   // Dev-only sample accounts (change or disable before production).
-  const ownerPassword = process.env.SEED_OWNER_PASSWORD || 'OwnerDev123!'
+  const ownerPassword = process.env.SEED_OWNER_PASSWORD || 'nabrim123'
   const staffPassword = process.env.SEED_STAFF_PASSWORD || 'StaffDev123!'
 
   const [ownerHash, staffHash] = await Promise.all([
@@ -242,11 +242,11 @@ async function main() {
   ])
 
   await prisma.user.upsert({
-    where: { username: 'owner' },
+    where: { username: 'NABRIM' },
     update: { name: 'Shop Owner', role: 'OWNER', status: 'ACTIVE', active: true },
     create: {
       name: 'Shop Owner',
-      username: 'owner',
+      username: 'NABRIM',
       phone: '0911000001',
       passwordHash: ownerHash,
       role: 'OWNER',
