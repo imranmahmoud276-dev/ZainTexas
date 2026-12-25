@@ -39,7 +39,7 @@ export async function login(identifier: string, password: string): Promise<Login
   const cleanId = identifier.trim()
   const user = await prisma.user.findFirst({
     where: {
-      OR: [{ username: cleanId }, { phone: cleanId }],
+      OR: [{ username: { equals: cleanId, mode: 'insensitive' } }, { phone: cleanId }],
     },
   })
 

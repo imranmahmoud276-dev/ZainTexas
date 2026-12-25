@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs'
 import type { UserStatus } from '../../generated/prisma/client'
-import { prisma } from '../../shared/config/prisma'
+import { prisma, writeAuditLog } from '../../shared'
 import type { UserRowDto } from './users.types'
 
 function toUserRowDto(u: {
@@ -66,15 +66,13 @@ export async function updateUserStatus(
       },
     })
 
-    await tx.auditLog.create({
-      data: {
-        userId: actorId,
-        action: nextStatus === 'ACTIVE' ? 'USER_APPROVED' : 'USER_DISABLED',
-        entity: 'User',
-        entityId: targetId,
-        before: { status: existing.status },
-        after: { status: nextStatus },
-      },
+    await writeAuditLog(tx, {
+      userId: actorId,
+      action: nextStatus === 'ACTIVE' ? 'USER_APPROVED' : 'USER_DISABLED',
+      entity: 'User',
+      entityId: targetId,
+      before: { status: existing.status },
+      after: { status: nextStatus },
     })
 
     return row
@@ -100,13 +98,11 @@ export async function resetUserPassword(
         tokenVersion: { increment: 1 },
       },
     })
-    await tx.auditLog.create({
-      data: {
-        userId: actorId,
-        action: 'USER_PASSWORD_RESET',
-        entity: 'User',
-        entityId: targetId,
-      },
+    await writeAuditLog(tx, {
+      userId: actorId,
+      action: 'USER_PASSWORD_RESET',
+      entity: 'User',
+      entityId: targetId,
     })
   })
   return true

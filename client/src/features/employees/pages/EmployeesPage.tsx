@@ -1,10 +1,13 @@
 import axios from 'axios'
 import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
+import PasswordInput from '../../../shared/components/PasswordInput'
 import { useAuth } from '../../auth'
 import { fetchEmployees, resetEmployeePassword, updateEmployeeStatus } from '../api/employeesApi'
 import type { EmployeeRow } from '../types/employee.types'
 
 export default function EmployeesPage() {
+  const { t } = useTranslation()
   const { user: me } = useAuth()
   const [users, setUsers] = useState<EmployeeRow[]>([])
   const [loading, setLoading] = useState(true)
@@ -74,16 +77,14 @@ export default function EmployeesPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-[#4a2c1d]/80">Loading staff accounts...</p>
+    return <p className="text-sm text-[#4a2c1d]/80">{t('employees.loading')}</p>
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Staff &amp; Approvals</h1>
-        <p className="mt-1 text-sm text-[#4a2c1d]/75">
-          Approve new staff account requests, disable former staff, or reset forgotten passwords.
-        </p>
+        <h1 className="text-2xl font-bold">{t('employees.title')}</h1>
+        <p className="mt-1 text-sm text-[#4a2c1d]/75">{t('employees.subtitle')}</p>
       </div>
 
       {error && (
@@ -98,10 +99,10 @@ export default function EmployeesPage() {
       )}
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Pending Approval ({pending.length})</h2>
+        <h2 className="text-lg font-semibold">{t('employees.pendingApproval', { count: pending.length })}</h2>
         {pending.length === 0 ? (
           <div className="rounded-2xl border border-[#e3d2b4] bg-[#fffaf0] p-4 text-sm text-[#4a2c1d]/70">
-            No pending staff requests right now.
+            {t('employees.noPending')}
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
@@ -128,7 +129,7 @@ export default function EmployeesPage() {
                     onClick={() => handleStatus(u, 'ACTIVE')}
                     className="flex-1 rounded-xl bg-[#4a2c1d] py-2 text-sm font-semibold text-[#fffaf0] disabled:opacity-60"
                   >
-                    Approve
+                    {t('employees.approve')}
                   </button>
                   <button
                     type="button"
@@ -136,7 +137,7 @@ export default function EmployeesPage() {
                     onClick={() => handleStatus(u, 'DISABLED')}
                     className="rounded-xl border border-red-300 px-3 py-2 text-sm font-medium text-red-700 disabled:opacity-60"
                   >
-                    Reject
+                    {t('employees.reject')}
                   </button>
                 </div>
               </div>
@@ -146,7 +147,7 @@ export default function EmployeesPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">All Staff ({staff.length})</h2>
+        <h2 className="text-lg font-semibold">{t('employees.allStaff', { count: staff.length })}</h2>
         <div className="divide-y divide-[#eadcc3] rounded-2xl border border-[#e3d2b4] bg-[#fffaf0]">
           {staff.map((u) => (
             <div key={u.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
@@ -178,7 +179,7 @@ export default function EmployeesPage() {
                   }}
                   className="rounded-lg border border-[#c9a15a] px-3 py-1.5 text-xs font-medium text-[#4a2c1d]"
                 >
-                  Reset Password
+                  {t('employees.resetPassword')}
                 </button>
                 {u.id !== me?.id &&
                   (u.status === 'ACTIVE' ? (
@@ -188,7 +189,7 @@ export default function EmployeesPage() {
                       onClick={() => handleStatus(u, 'DISABLED')}
                       className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-medium text-red-700 disabled:opacity-60"
                     >
-                      Disable
+                      {t('employees.disable')}
                     </button>
                   ) : (
                     <button
@@ -197,7 +198,7 @@ export default function EmployeesPage() {
                       onClick={() => handleStatus(u, 'ACTIVE')}
                       className="rounded-lg bg-[#4a2c1d] px-3 py-1.5 text-xs font-medium text-[#fffaf0] disabled:opacity-60"
                     >
-                      Re-enable
+                      {t('employees.reEnable')}
                     </button>
                   ))}
               </div>
@@ -211,13 +212,12 @@ export default function EmployeesPage() {
           onSubmit={handleResetSubmit}
           className="space-y-3 rounded-2xl border border-[#c9a15a] bg-[#fffaf0] p-4"
         >
-          <h3 className="font-semibold">Reset Password for {resetTarget.name}</h3>
-          <input
-            type="password"
+          <h3 className="font-semibold">{t('employees.resetTitle', { name: resetTarget.name })}</h3>
+          <PasswordInput
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            placeholder="New password (min 4 characters)"
-            className="w-full rounded-xl border border-[#c9a15a] bg-white px-4 py-2.5 text-sm outline-none"
+            placeholder={t('employees.newPasswordPlaceholder')}
+            className="text-sm"
           />
           <div className="flex gap-2">
             <button
@@ -225,14 +225,14 @@ export default function EmployeesPage() {
               disabled={busyId === resetTarget.id}
               className="rounded-xl bg-[#4a2c1d] px-4 py-2 text-sm font-semibold text-[#fffaf0]"
             >
-              Save Password
+              {t('employees.savePassword')}
             </button>
             <button
               type="button"
               onClick={() => setResetTarget(null)}
               className="rounded-xl border border-[#c9a15a] px-4 py-2 text-sm font-medium"
             >
-              Cancel
+              {t('common.cancel')}
             </button>
           </div>
         </form>

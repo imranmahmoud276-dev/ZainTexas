@@ -1,9 +1,13 @@
 import axios from 'axios'
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import LanguageToggle from '../../../shared/components/LanguageToggle'
+import PasswordInput from '../../../shared/components/PasswordInput'
 import { registerEmployeeRequest } from '../api/authApi'
 
 export default function RegisterPage() {
+  const { t } = useTranslation()
   const [name, setName] = useState('')
   const [username, setUsername] = useState('')
   const [phone, setPhone] = useState('')
@@ -58,15 +62,13 @@ export default function RegisterPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#f6efe2] p-4 text-[#2b1a12]">
         <div className="w-full max-w-sm rounded-2xl border border-[#e3d2b4] bg-[#fffaf0] p-7 text-center shadow-sm">
-          <h1 className="text-xl font-bold text-[#2b1a12]">Account Created</h1>
-          <p className="mt-2 text-sm text-[#4a2c1d]/80">
-            Waiting for <strong>Owner approval</strong>. Once approved, you can sign in.
-          </p>
+          <h1 className="text-xl font-bold text-[#2b1a12]">{t('auth.accountCreated')}</h1>
+          <p className="mt-2 text-sm text-[#4a2c1d]/80">{t('auth.waitingApproval')}</p>
           <Link
             to="/login"
             className="mt-6 inline-block w-full rounded-xl bg-[#4a2c1d] py-3 text-sm font-semibold text-[#fffaf0] transition hover:bg-[#3a2115]"
           >
-            Go to Sign In
+            {t('auth.goToSignIn')}
           </Link>
         </div>
       </main>
@@ -76,12 +78,14 @@ export default function RegisterPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f6efe2] p-4 text-[#2b1a12]">
       <div className="w-full max-w-sm rounded-2xl border border-[#e3d2b4] bg-[#fffaf0] p-7 shadow-sm">
+        <div className="mb-4 flex justify-end">
+          <LanguageToggle />
+        </div>
+
         <div className="mb-6 text-center">
-          <p className="text-xs font-semibold tracking-widest text-[#8c5a2b] uppercase">
-            Texas Coffee &amp; Dairy Lounge
-          </p>
-          <h1 className="mt-1.5 text-2xl font-bold">Create Employee Account</h1>
-          <p className="mt-1 text-xs text-[#4a2c1d]/70">Owner approval is required before signing in.</p>
+          <p className="text-xs font-semibold tracking-widest text-[#8c5a2b] uppercase">{t('common.brand')}</p>
+          <h1 className="mt-1.5 text-2xl font-bold">{t('auth.createEmployee')}</h1>
+          <p className="mt-1 text-xs text-[#4a2c1d]/70">{t('auth.approvalNote')}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -93,7 +97,7 @@ export default function RegisterPage() {
 
           <div>
             <label htmlFor="reg-name" className="mb-1 block text-sm font-medium">
-              Full Name
+              {t('auth.fullName')}
             </label>
             <input
               id="reg-name"
@@ -107,7 +111,7 @@ export default function RegisterPage() {
 
           <div>
             <label htmlFor="reg-username" className="mb-1 block text-sm font-medium">
-              Username
+              {t('auth.username')}
             </label>
             <input
               id="reg-username"
@@ -122,7 +126,7 @@ export default function RegisterPage() {
 
           <div>
             <label htmlFor="reg-phone" className="mb-1 block text-sm font-medium">
-              Phone (optional)
+              {t('auth.phoneOptional')}
             </label>
             <input
               id="reg-phone"
@@ -136,31 +140,27 @@ export default function RegisterPage() {
 
           <div>
             <label htmlFor="reg-password" className="mb-1 block text-sm font-medium">
-              Password
+              {t('auth.password')}
             </label>
-            <input
+            <PasswordInput
               id="reg-password"
-              type="password"
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 4 characters"
-              className="w-full rounded-xl border border-[#c9a15a] bg-white px-4 py-2.5 text-base outline-none focus:border-[#4a2c1d]"
+              placeholder={t('auth.min4Chars')}
             />
           </div>
 
           <div>
             <label htmlFor="reg-confirm" className="mb-1 block text-sm font-medium">
-              Confirm Password
+              {t('auth.confirmPassword')}
             </label>
-            <input
+            <PasswordInput
               id="reg-confirm"
-              type="password"
               autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Re-enter password"
-              className="w-full rounded-xl border border-[#c9a15a] bg-white px-4 py-2.5 text-base outline-none focus:border-[#4a2c1d]"
+              placeholder={t('auth.reenterPassword')}
             />
           </div>
 
@@ -169,13 +169,13 @@ export default function RegisterPage() {
             disabled={submitting}
             className="w-full rounded-xl bg-[#4a2c1d] py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#3a2115] disabled:opacity-60"
           >
-            {submitting ? 'Creating...' : 'Create Account'}
+            {submitting ? t('auth.creating') : t('auth.createAccount')}
           </button>
         </form>
 
         <div className="mt-5 text-center text-sm">
           <Link to="/login" className="font-medium text-[#8c5a2b] underline">
-            Sign in
+            {t('auth.signIn')}
           </Link>
         </div>
       </div>

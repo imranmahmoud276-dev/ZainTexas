@@ -1,0 +1,64 @@
+{
+  "common": {
+    "brand": "Texas Coffee & Dairy Lounge",
+    "posTitle": "Zain Texas POS",
+    "backToSite": "Back to website",
+    "publicSite": "Public Site",
+    "signOut": "Sign out",
+    "loading": "Loading...",
+    "cancel": "Cancel"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signingIn": "Signing in...",
+    "createEmployee": "Create Employee Account",
+    "createOwner": "Create Owner Account",
+    "createAccount": "Create Account",
+    "creating": "Creating...",
+    "usernameOrPhone": "Username or Phone",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "username": "Username",
+    "phoneOptional": "Phone (optional)",
+    "min4Chars": "At least 4 characters",
+    "reenterPassword": "Re-enter password",
+    "approvalNote": "Owner approval is required before signing in.",
+    "accountCreated": "Account Created",
+    "waitingApproval": "Waiting for Owner approval. Once approved, you can sign in.",
+    "goToSignIn": "Go to Sign In",
+    "checkingSession": "Checking session...",
+    "accessRestricted": "Access Restricted",
+    "ownerOnlyMsg": "Only the Shop Owner can open this page.",
+    "backToWorkspace": "Back to Workspace"
+  },
+  "nav": {
+    "workspace": "Workspace",
+    "books": "Books",
+    "employees": "Employees"
+  },
+  "home": {
+    "welcome": "Welcome, {{name}}",
+    "signedInAs": "Signed in as",
+    "booksTitle": "Book Reading Corner",
+    "booksDesc": "Add, edit, or hide books on the public shelf.",
+    "employeesTitle": "Employees & Approvals",
+    "employeesDesc": "Approve staff accounts, disable access, or reset passwords."
+  },
+  "employees": {
+    "title": "Employees & Approvals",
+    "subtitle": "Approve new staff accounts, disable access, or reset forgotten passwords.",
+    "loading": "Loading staff accounts...",
+    "pendingApproval": "Pending Approval ({{count}})",
+    "noPending": "No pending staff requests right now.",
+    "allStaff": "All Staff ({{count}})",
+    "approve": "Approve",
+    "reject": "Reject",
+    "disable": "Disable",
+    "reEnable": "Re-enable",
+    "resetPassword": "Reset Password",
+    "resetTitle": "Reset Password for {{name}}",
+    "newPasswordPlaceholder": "New password (min 4 characters)",
+    "savePassword": "Save Password"
+  }
+}

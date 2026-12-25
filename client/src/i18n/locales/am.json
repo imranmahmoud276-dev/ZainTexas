@@ -1,0 +1,64 @@
+{
+  "common": {
+    "brand": "ቴክሳስ ቡና እና ወተት ላውንጅ",
+    "posTitle": "ዘይን ቴክሳስ POS",
+    "backToSite": "ወደ ድረ-ገጽ ተመለስ",
+    "publicSite": "ዋና ድረ-ገጽ",
+    "signOut": "ውጣ",
+    "loading": "በመጫን ላይ...",
+    "cancel": "ሰርዝ"
+  },
+  "auth": {
+    "signIn": "ግባ",
+    "signingIn": "በመግባት ላይ...",
+    "createEmployee": "የሰራተኛ መለያ ፍጠር",
+    "createOwner": "የባለቤት መለያ ፍጠር",
+    "createAccount": "መለያ ፍጠር",
+    "creating": "በመፍጠር ላይ...",
+    "usernameOrPhone": "የተጠቃሚ ስም ወይም ስልክ",
+    "password": "የይለፍ ቃል",
+    "confirmPassword": "የይለፍ ቃል አረጋግጥ",
+    "fullName": "ሙሉ ስም",
+    "username": "የተጠቃሚ ስም",
+    "phoneOptional": "ስልክ (አማራጭ)",
+    "min4Chars": "ቢያንስ 4 ቁምፊዎች",
+    "reenterPassword": "የይለፍ ቃሉን በድጋሚ ያስገቡ",
+    "approvalNote": "ከመግባትዎ በፊት የባለቤት ፈቃድ ያስፈልጋል።",
+    "accountCreated": "መለያ ተፈጥሯል",
+    "waitingApproval": "የባለቤት ፈቃድ በመጠባበቅ ላይ ነው። ከተፈቀደ በኋላ መግባት ይችላሉ።",
+    "goToSignIn": "ወደ መግቢያ ሂድ",
+    "checkingSession": "ክፍለ-ጊዜን በመፈተሽ ላይ...",
+    "accessRestricted": "መግባት አይቻልም",
+    "ownerOnlyMsg": "ይህን ገጽ መክፈት የሚችለው የሱቁ ባለቤት ብቻ ነው።",
+    "backToWorkspace": "ወደ መነሻ ተመለስ"
+  },
+  "nav": {
+    "workspace": "መነሻ",
+    "books": "መጽሐፍት",
+    "employees": "ሰራተኞች"
+  },
+  "home": {
+    "welcome": "እንኳን ደህና መጡ፣ {{name}}",
+    "signedInAs": "የገቡት እንደ",
+    "booksTitle": "የመጽሐፍ ንባብ ማዕዘን",
+    "booksDesc": "መጽሐፍትን ያክሉ፣ ያርሙ ወይም ይደብቁ።",
+    "employeesTitle": "ሰራተኞች እና ፈቃዶች",
+    "employeesDesc": "አዲስ የሰራተኛ መለያዎችን ይፍቀዱ፣ ያግዱ ወይም የይለፍ ቃል ይቀይሩ።"
+  },
+  "employees": {
+    "title": "ሰራተኞች እና ፈቃዶች",
+    "subtitle": "አዲስ የሰራተኛ ጥያቄዎችን ይፍቀዱ፣ መለያ ያግዱ ወይም የይለፍ ቃል ይቀይሩ።",
+    "loading": "የሰራተኞች ዝርዝር በመጫን ላይ...",
+    "pendingApproval": "ፈቃድ የሚጠብቁ ({{count}})",
+    "noPending": "በአሁኑ ጊዜ ፈቃድ የሚጠብቅ የለም።",
+    "allStaff": "ሁሉም ሰራተኞች ({{count}})",
+    "approve": "ፍቀድ",
+    "reject": "ውድቅ አድርግ",
+    "disable": "አግድ",
+    "reEnable": "መልሰህ ክፈት",
+    "resetPassword": "የይለፍ ቃል ቀይር",
+    "resetTitle": "ለ {{name}} አዲስ የይለፍ ቃል",
+    "newPasswordPlaceholder": "አዲስ የይለፍ ቃል (ቢያንስ 4 ቁምፊ)",
+    "savePassword": "የይለፍ ቃል አስቀምጥ"
+  }
+}
