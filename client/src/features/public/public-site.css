@@ -1,0 +1,365 @@
+/*
+ * Public website styles, copied from the Figma Make export ("Texas Coffee POS App").
+ * Only the rules the public pages use are kept, and every selector is scoped
+ * under .public-site so nothing leaks into the staff app.
+ * Fonts are loaded by PublicLayout.tsx.
+ */
+@layer base {
+  .public-site,.public-site *{box-sizing:border-box}
+  .public-site{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:"Inter","Noto Sans Ethiopic",sans-serif;color:var(--ink);background:var(--cream);min-width:320px}
+  .public-site button,.public-site input,.public-site textarea,.public-site select{font:inherit}
+  .public-site button{cursor:pointer}
+  .public-site h1,.public-site h2,.public-site h3{font-family:"Playfair Display","Noto Serif Ethiopic",serif;color:var(--espresso)}
+}
+.public-site{--espresso:#2b1a12;--roast:#4a2c1d;--cream:#f6ecd9;--paper:#fffaf0;--gold:#c9a15a;--gold-dark:#a8833f;--leaf:#4f7a3a;--red:#a54b45;--ink:#38271f;--muted:#7e6d62;--line:#e5d7bd;--shadow:0 8px 30px rgba(58,35,22,.08)}
+.public-site .brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;position:relative;flex:0 0 auto}
+.public-site .brand-mark:after{content:"";position:absolute;inset:3px;border:1px solid #7b5d35;border-radius:50%}
+.public-site .brand-mark span{font-family:"Playfair Display";color:var(--gold);font-weight:700;font-size:14px}
+.public-site .quick{display:flex;gap:9px}
+.public-site .btn{min-height:44px;border-radius:10px;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;font-size:12px;font-weight:700;transition:.18s;white-space:nowrap}
+.public-site .btn.primary{background:var(--espresso);color:#f2ce8b;border-color:var(--espresso);box-shadow:0 4px 12px #2b1a1220}
+.public-site .btn.primary:hover{background:var(--roast)!important}
+.public-site .btn.primary:active{background:#1c100b!important;transform:translateY(1px)}
+.public-site .btn.secondary{border-color:var(--gold-dark);color:var(--roast);background:transparent}
+.public-site .btn.ghost{border-color:var(--line);background:var(--paper);color:var(--roast)}
+.public-site .btn.danger{background:var(--red);color:#fff}
+.public-site .btn:disabled{background:#d8cdbc;color:#998c7f;border-color:#d8cdbc;cursor:not-allowed;box-shadow:none}
+@keyframes spin{to{rotate:360deg}}
+.public-site .back{border:0;background:none;color:var(--gold-dark);font-size:11px;font-weight:700}
+.public-site .badge{font-size:8px;line-height:1;letter-spacing:.05em;text-transform:uppercase;font-weight:800;border-radius:20px;padding:6px 8px;display:inline-flex;align-items:center;white-space:nowrap;background:#ece4d5;color:#695a4e}
+.public-site .badge.green{background:#e1ecd8;color:#42652f}
+.public-site .badge.red{background:#f3dfdb;color:#913f38}
+.public-site .badge.gold{background:#f1e3c5;color:#806126}
+.public-site .search{height:46px;border:1px solid var(--line);background:var(--paper);border-radius:11px;display:flex;align-items:center;gap:9px;padding:0 13px;min-width:220px}
+.public-site .search input{border:0;background:none;outline:0;width:100%;font-size:11px;color:var(--ink)}
+.public-site .chips{display:flex;gap:7px;overflow:auto;padding:2px 1px 12px}
+.public-site .chips button{border:1px solid var(--line);background:var(--paper);min-height:36px;padding:0 12px;border-radius:20px;font-size:9px;white-space:nowrap;color:#6e5b50}
+.public-site .chips button.active{background:var(--espresso);color:#f4d491;border-color:var(--espresso)}
+.public-site .book-detail dl{display:grid;grid-template-columns:1fr 1fr;font-size:9px}
+.public-site .book-detail dt{color:var(--muted)}
+.public-site .book-detail dd{text-align:right;font-weight:700}
+.public-site .library-hero{background:var(--espresso);border:2px solid var(--gold);border-radius:16px;padding:27px;text-align:center;color:#f8ecd8;position:relative;overflow:hidden;margin-bottom:17px}
+.public-site .library-hero:before,.public-site .library-hero:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #c9a15a33;border-radius:50%;left:-40px;top:-45px}
+.public-site .library-hero:after{left:auto;top:auto;right:-40px;bottom:-45px}
+.public-site .library-hero p{font-size:8px;letter-spacing:.2em;color:var(--gold)}
+.public-site .library-hero h1{font-size:31px;color:#fff4df;margin:5px}
+.public-site .library-hero em{font-family:"Sacramento",cursive;font-size:22px;color:var(--gold)}
+.public-site .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.public-site .book-card{display:grid;grid-template-columns:105px 1fr;gap:13px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:11px;text-align:left;min-height:170px;box-shadow:var(--shadow)}
+.public-site .book-card>div:last-child{display:flex;flex-direction:column;padding:4px 2px}
+.public-site .book-card>div>span{display:flex;align-items:center;gap:6px}
+.public-site .book-card>div>span>small{font-size:7px;color:var(--muted);text-transform:uppercase}
+.public-site .book-card b,.public-site .book-card strong{display:block;font-family:"Playfair Display";font-size:13px;margin-top:10px}
+.public-site .book-card strong{font-family:"Noto Serif Ethiopic";font-size:11px;margin-top:2px}
+.public-site .book-card p{font-size:8px;color:var(--muted);margin:7px 0}
+.public-site .book-card>div>small{font-size:7px;color:var(--leaf);margin-top:auto}
+.public-site .book-cover{height:148px;border-radius:6px;background:#43271d;color:#ecd29d;padding:10px 8px;display:flex;flex-direction:column;text-align:center;box-shadow:4px 5px 8px #2b1a1225;position:relative;overflow:hidden}
+.public-site .book-cover:before{content:"";position:absolute;inset:5px;border:1px solid #c9a15a88}
+.public-site .book-cover span{font-size:5px;letter-spacing:.1em;position:relative}
+.public-site .book-cover i{width:26px;height:1px;background:var(--gold);margin:28px auto 10px}
+.public-site .book-cover b{font-size:10px!important;margin:0!important;position:relative}
+.public-site .book-cover small{font-size:5px!important;margin-top:auto!important;position:relative}
+.public-site .cover-1{background:#31584b}
+.public-site .cover-2{background:#703a32}
+.public-site .cover-3{background:#263d54}
+.public-site .cover-4{background:#815d35}
+.public-site .cover-5{background:#4d3151}
+.public-site .book-detail{display:grid;grid-template-columns:290px 1fr;gap:44px;max-width:850px;margin:20px auto}
+.public-site .book-detail>.book-cover{height:410px;padding:28px 20px}
+.public-site .book-detail>.book-cover:before{inset:12px}
+.public-site .book-detail>.book-cover span{font-size:10px}
+.public-site .book-detail>.book-cover i{margin:100px auto 25px;width:80px}
+.public-site .book-detail>.book-cover b{font-size:26px!important}
+.public-site .book-detail>.book-cover small{font-size:9px!important}
+.public-site .book-detail article h1{font-size:38px;margin:15px 0 4px}
+.public-site .book-detail article h2{font-family:"Noto Serif Ethiopic";font-size:22px;margin:0}
+.public-site .book-detail .author{font-size:11px;color:var(--gold-dark)}
+.public-site .book-detail article>p:not(.author){font-family:"Playfair Display";font-size:14px;line-height:1.8;color:#66534a}
+.public-site .amharic-desc{font-family:"Noto Serif Ethiopic"!important}
+.public-site .empty,.public-site .loading-card,.public-site .error-card{min-height:165px;border:1px dashed var(--line);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px}
+.public-site .empty>div{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f0e3cc;color:var(--gold-dark)}
+.public-site .empty b,.public-site .empty p{font-size:10px;margin:8px 0 0}
+.public-site .empty p{font-size:8px;color:var(--muted)}
+.public-site .loading-card{align-items:stretch}
+.public-site .loading-card i{height:12px;background:linear-gradient(90deg,#eadfcb,#f8f1e5,#eadfcb);background-size:200%;border-radius:5px;margin:5px;animation:shimmer 1.5s infinite}
+.public-site .loading-card i:first-child{height:50px}
+.public-site .loading-card i:last-child{width:60%}
+@keyframes shimmer{to{background-position:-200%}}
+.public-site .error-card b{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#f1dcda;color:var(--red)}
+.public-site .error-card h3{font-size:12px;margin:9px}
+.public-site .error-card p{font-size:8px;color:var(--muted)}
+.public-site .brand-mark.large{width:76px;height:76px}
+.public-site .brand-mark.large span{font-size:23px}
+@media(max-width:1000px){
+  .public-site .book-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .public-site .book-grid{grid-template-columns:1fr}
+  .public-site .book-card{grid-template-columns:92px 1fr}
+  .public-site .book-cover{height:138px}
+  .public-site .book-detail{grid-template-columns:120px 1fr;gap:18px}
+  .public-site .book-detail>.book-cover{height:185px;padding:12px 8px}
+  .public-site .book-detail>.book-cover i{margin:35px auto 15px}
+  .public-site .book-detail>.book-cover b{font-size:12px!important}
+  .public-site .book-detail article h1{font-size:23px}
+  .public-site .book-detail article h2{font-size:16px}
+  .public-site .book-detail article>p:not(.author){font-size:10px}
+  .public-site .library-hero{padding:22px 10px}
+  .public-site .library-hero h1{font-size:25px}
+  .public-site .brand-mark.large{width:55px;height:55px}
+}
+.public-site{background:var(--cream);min-height:100vh}
+.public-site .public-header{height:78px;background:var(--espresso);border-bottom:1px solid var(--gold);color:#fff7e6;display:flex;align-items:center;padding:0 max(28px,calc((100vw - 1320px)/2));gap:40px;position:sticky;top:0;z-index:50}
+.public-site .public-brand{display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;text-align:left}
+.public-site .public-brand>span{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:"Playfair Display";font-weight:700;position:relative}
+.public-site .public-brand>span:after{content:"";position:absolute;inset:3px;border:1px solid #8c6b3b;border-radius:50%}
+.public-site .public-brand>b{font-family:"Playfair Display";font-size:14px;max-width:150px;line-height:1.1}
+.public-site .public-brand i{color:var(--gold);font-weight:400}
+.public-site .public-header>nav{display:flex;align-items:stretch;align-self:stretch;margin-left:auto}
+.public-site .public-header>nav button{border:0;background:none;color:#cdbda8;padding:0 16px;font-size:11px;position:relative}
+.public-site .public-header>nav button:hover,.public-site .public-header>nav button.active{color:#fff}
+.public-site .public-header>nav button.active:after{content:"";height:2px;background:var(--gold);position:absolute;left:16px;right:16px;bottom:0}
+.public-site .public-header>div{display:flex;align-items:center;gap:14px}
+.public-site .public-header .btn.secondary{border-color:var(--gold);color:var(--gold);min-height:38px}
+.public-site .public-lang{display:flex;align-items:center}
+.public-site .public-lang button{border:0;background:none;color:#8e7a69;font-size:9px;padding:5px}
+.public-site .public-lang button.active{color:var(--gold);font-weight:700}
+.public-site .public-lang i{height:12px;width:1px;background:#694c3c}
+.public-site .public-menu-btn{display:none}
+.public-site .public-mobile-menu{display:none}
+.public-site .public-hero{height:calc(100vh - 78px);min-height:650px;background:linear-gradient(90deg,#1b100cf2 0%,#24140cc4 38%,#24140c3d 72%),url("./assets/texas-lounge-hero.png") center/cover;display:flex;align-items:center;color:#fff;padding:8vw max(28px,calc((100vw - 1220px)/2));position:relative}
+.public-site .public-hero>div{max-width:690px}
+.public-site .public-hero p,.public-site .public-page-hero>p,.public-site .about-title>p{font-size:9px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.public-site .public-hero h1{font-size:68px;color:#fff4df;line-height:.98;margin:14px 0}
+.public-site .public-hero em{display:block;font-family:"Sacramento";color:var(--gold);font-size:34px;margin:8px 0}
+.public-site .public-hero>div>span{display:block;max-width:520px;color:#d2c1ad;font-size:13px;line-height:1.7}
+.public-site .public-hero>div>div{display:flex;gap:10px;margin-top:27px}
+.public-site .public-hero .btn{min-height:49px}
+.public-site .public-hero .btn.secondary{color:#edce90;border-color:var(--gold);background:#1e110a88}
+.public-site .public-hero>small{position:absolute;bottom:28px;left:50%;font-size:7px;letter-spacing:.17em;color:#b69b7d}
+.public-site .public-wrap{width:min(1220px,calc(100% - 56px));margin:auto}
+.public-site .promo-carousel{min-height:210px;margin:-46px auto 76px;position:relative;z-index:3;border:1px solid var(--gold);border-radius:15px;padding:30px 33px;background:linear-gradient(100deg,#4a2c1df5,#2b1a12dd),url("./assets/texas-lounge-hero.png") center 60%/cover;color:#f7ead4;box-shadow:0 18px 50px #2b1a122b;overflow:hidden}
+.public-site .promo-carousel:after{content:"";position:absolute;right:-80px;top:-180px;width:400px;height:400px;border:1px solid #c9a15a42;border-radius:50%;box-shadow:0 0 0 45px #c9a15a08,0 0 0 90px #c9a15a06}
+.public-site .promo-carousel>p{font-size:7px;letter-spacing:.2em;color:var(--gold);position:relative;z-index:1}
+.public-site .promo-carousel h2{font-size:31px;color:#fff3dc;margin:10px 0 2px;position:relative;z-index:1}
+.public-site .promo-carousel>span,.public-site .promo-carousel>small{display:block;position:relative;z-index:1}
+.public-site .promo-carousel>span{font-size:12px}
+.public-site .promo-carousel>small{font-size:8px;color:#bda88c;margin-top:18px}
+.public-site .promo-carousel>div{position:absolute;right:30px;bottom:24px;display:flex;gap:7px;z-index:2}
+.public-site .promo-carousel>div button{border:0;width:7px;height:7px;border-radius:50%;background:#8a6f55;padding:0}
+.public-site .promo-carousel>div button.active{background:var(--gold);width:22px;border-radius:8px}
+.public-site .promo-slide-1{background:linear-gradient(100deg,#3e5e32ef,#263f27e6),url("./assets/texas-lounge-hero.png") center/cover}
+.public-site .promo-slide-2{background:linear-gradient(100deg,#533325f2,#2b1a12e0),url("./assets/texas-lounge-hero.png") center/cover}
+.public-site .public-about-preview{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:8%;margin:70px 0 100px}
+.public-site .editorial-photo,.public-site .about-image-main{height:470px;border-radius:2px;background:url("./assets/texas-lounge-hero.png") 66% center/cover;box-shadow:18px 18px 0 #d9bf8b;position:relative}
+.public-site .editorial-photo:after{content:"WORABE · ETHIOPIA";position:absolute;writing-mode:vertical-rl;right:-43px;top:25px;font-size:6px;letter-spacing:.2em;color:var(--gold-dark)}
+.public-site .public-kicker,.public-site .public-heading p,.public-site .about-book p{font-size:8px;letter-spacing:.2em;color:var(--gold-dark);font-weight:700}
+.public-site .public-about-preview h2,.public-site .public-heading h2,.public-site .public-visit h2{font-size:38px;line-height:1.1;margin:9px 0 18px}
+.public-site .public-about-preview>div:last-child>p:not(.public-kicker){font-family:"Playfair Display";font-size:16px;line-height:1.8;color:#69564b}
+.public-site .public-link,.public-site .public-heading>button{border:0;background:none;color:var(--roast);font-size:10px;font-weight:700;display:flex;align-items:center;gap:8px;padding:0;border-bottom:1px solid var(--gold);padding-bottom:5px}
+.public-site .public-heading{display:flex;align-items:end;justify-content:space-between;margin:65px 0 20px}
+.public-site .public-heading h2{margin:6px 0 0}
+.public-site .public-menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.public-site .public-menu-grid article{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.public-site .menu-photo{height:190px;background:linear-gradient(#0000,#2b1a1240),url("./assets/texas-lounge-hero.png") center/cover;padding:12px}
+.public-site .menu-photo-1{background-position:30% center;filter:saturate(.82)}
+.public-site .menu-photo-2{background-position:72% 60%}
+.public-site .menu-photo-3{background-position:85% center}
+.public-site .public-menu-grid article>div:last-child{padding:16px}
+.public-site .public-menu-grid h3{font-size:17px;margin:0}
+.public-site .public-menu-grid strong{display:block;font-family:"Noto Serif Ethiopic";font-size:10px;color:var(--gold-dark);margin-top:2px}
+.public-site .public-menu-grid p{font-size:9px;color:var(--muted);line-height:1.5;min-height:28px}
+.public-site .public-menu-grid article>div>b{font-size:11px;font-variant-numeric:tabular-nums}
+.public-site .public-events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.public-site .public-events-grid article{border:1px solid var(--line);background:var(--paper)}
+.public-site .event-photo{height:215px;background:linear-gradient(#0000,#24140c7a),url("./assets/texas-lounge-hero.png") center/cover;position:relative;filter:saturate(.9)}
+.public-site .event-photo-1{background-position:75% center;filter:sepia(.18)}
+.public-site .event-photo-2{background-position:20% center;filter:saturate(.55) contrast(1.1)}
+.public-site .event-photo>span,.public-site .event-cover>span{position:absolute;left:15px;bottom:14px;width:48px;height:52px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;color:var(--gold-dark);letter-spacing:.08em}
+.public-site .event-photo>span b,.public-site .event-cover>span b{font-family:"Playfair Display";font-size:20px;color:var(--espresso);line-height:1}
+.public-site .public-events-grid article>div:last-child{padding:16px}
+.public-site .public-events-grid h3{font-size:17px;margin:11px 0 2px}
+.public-site .public-events-grid strong{display:block;font-family:"Noto Serif Ethiopic";font-size:10px;color:var(--gold-dark)}
+.public-site .public-events-grid p{font-size:8px;color:var(--muted)}
+.public-site .public-events-grid button{border:0;background:none;padding:7px 0 0;color:var(--roast);font-size:9px;font-weight:700;display:flex;align-items:center;gap:6px}
+.public-site .public-book-preview{margin:95px 0;background:var(--espresso);border:2px solid var(--gold);border-radius:4px;min-height:360px;padding:45px;display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:35px;color:#d6c5b0;position:relative;overflow:hidden}
+.public-site .public-book-preview:before{content:"";position:absolute;width:400px;height:400px;border:1px solid #c9a15a1f;border-radius:50%;left:-180px;top:-200px}
+.public-site .public-book-preview>div:first-child{position:relative;z-index:1}
+.public-site .public-book-preview p{font-size:7px;letter-spacing:.18em;color:var(--gold)}
+.public-site .public-book-preview h2{color:#fff0d4;font-size:35px;margin:8px 0}
+.public-site .public-book-preview>div:first-child>span{display:block;font-size:10px;line-height:1.6;margin-bottom:20px}
+.public-site .public-book-preview .btn{color:var(--gold);border-color:var(--gold)}
+.public-site .public-book-preview>div:last-child{display:flex;align-items:end;justify-content:center;gap:10px}
+.public-site .public-book-preview .book-cover{width:125px;height:190px;transform:rotate(-3deg)}
+.public-site .public-book-preview .book-cover:nth-child(even){height:210px;transform:translateY(-8px) rotate(2deg)}
+.public-site .public-visit{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center;margin:80px 0}
+.public-site .hours{border-top:1px solid var(--line);margin:20px 0}
+.public-site .hours p{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:9px}
+.public-site .map-placeholder{height:340px;background:#e5d7bb;position:relative;display:grid;place-items:center;overflow:hidden}
+.public-site .map-placeholder:before,.public-site .map-placeholder:after{content:"";position:absolute;inset:20% -10%;border-top:9px double #c9b995;rotate:-8deg}
+.public-site .map-placeholder:after{rotate:45deg;inset:10% 20%}
+.public-site .map-placeholder>span{position:absolute;top:30px;left:30px;font-family:"Playfair Display";color:#a59574;font-size:22px}
+.public-site .map-placeholder i{width:20px;height:20px;background:var(--red);border-radius:50% 50% 50% 0;rotate:-45deg;position:relative;z-index:2}
+.public-site .map-placeholder b{position:absolute;margin-top:60px;z-index:2}
+.public-site .map-placeholder small{position:absolute;right:15px;bottom:12px;font-size:7px}
+.public-site .public-footer{background:var(--espresso);border-top:1px solid var(--gold);color:#bfae99;padding:55px max(28px,calc((100vw - 1220px)/2)) 25px;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:28px}
+.public-site .footer-brand{display:flex;align-items:center;gap:14px}
+.public-site .footer-brand h2{color:#fff0d6;font-size:16px;margin:0}
+.public-site .footer-brand em{font-family:"Sacramento";color:var(--gold);font-size:18px}
+.public-site .public-footer h3{color:var(--gold);font-size:10px;margin:0 0 12px}
+.public-site .public-footer p,.public-site .public-footer a,.public-site .public-footer button{display:block;border:0;background:none;padding:0;color:#bfae99;text-decoration:none;font-size:8px;line-height:1.9;text-align:left}
+.public-site .public-footer button:hover,.public-site .public-footer a:hover{color:#fff}
+.public-site .public-footer .staff-link{margin-top:7px;color:var(--gold)}
+.public-site .public-footer>small{grid-column:1/-1;border-top:1px solid #52392c;padding-top:18px;margin-top:15px;font-size:7px;color:#806e60}
+.public-site .public-page{padding:45px 0 95px;min-height:70vh}
+.public-site .public-page-hero{text-align:center;max-width:720px;margin:25px auto 50px}
+.public-site .public-page-hero h1,.public-site .about-title h1{font-size:48px;line-height:1.08;margin:12px 0}
+.public-site .public-page-hero>span{font-size:10px;color:var(--muted)}
+.public-site .public-category-tabs{display:flex;justify-content:center;gap:6px;margin-bottom:24px;overflow:auto}
+.public-site .public-category-tabs button{min-height:44px;border:1px solid var(--line);background:var(--paper);padding:0 16px;border-radius:23px;font-size:9px;white-space:nowrap}
+.public-site .public-category-tabs small{font-family:"Noto Sans Ethiopic";color:var(--muted);margin-left:3px}
+.public-site .public-category-tabs button.active{background:var(--espresso);color:var(--gold);border-color:var(--espresso)}
+.public-site .public-menu-grid.full{grid-template-columns:repeat(3,1fr)}
+.public-site .public-menu-grid.full .menu-photo{height:235px}
+.public-site .menu-updating,.public-site .events-empty{margin:25px auto 0;max-width:520px;text-align:center;border:1px dashed var(--line);padding:30px;color:var(--muted)}
+.public-site .menu-updating h3,.public-site .events-empty h3{font-size:15px;margin:8px}
+.public-site .menu-updating p{font-size:8px}
+.public-site .public-event-detail{display:grid;grid-template-columns:1.15fr 1fr;gap:55px;align-items:center;margin:25px 0}
+.public-site .event-cover{height:560px;background:linear-gradient(#0000,#24140c66),url("./assets/texas-lounge-hero.png") center/cover;position:relative}
+.public-site .public-event-detail h1{font-size:44px;margin:15px 0 3px}
+.public-site .public-event-detail h2{font-family:"Noto Serif Ethiopic";font-size:18px;margin:0 0 20px;color:var(--gold-dark)}
+.public-site .public-event-detail article>p{font-family:"Playfair Display";font-size:13px;line-height:1.7;color:#655248}
+.public-site .event-meta{border-block:1px solid var(--line);margin:20px 0}
+.public-site .event-meta p{display:flex;align-items:center;gap:12px;font-size:9px}
+.public-site .event-meta p span,.public-site .event-meta p b{display:block}
+.public-site .event-meta p span{color:var(--muted)}
+.public-site .event-meta p b{color:var(--ink);margin-bottom:3px}
+.public-site .public-back{margin-bottom:15px}
+.public-site .past-events{margin-top:70px;border-top:1px solid var(--line);padding-top:25px;opacity:.55}
+.public-site .past-events h2{font-size:21px}
+.public-site .past-events>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.public-site .past-events article{display:grid;grid-template-columns:90px 1fr;align-items:center;background:var(--paper);border:1px solid var(--line)}
+.public-site .past-events .event-photo{height:75px;grid-row:1/3}
+.public-site .past-events b,.public-site .past-events small{font-size:9px;margin-left:12px}
+.public-site .past-events small{font-size:7px;color:var(--muted)}
+.public-site .public-library{margin-bottom:22px}
+.public-site .public-page>.search{max-width:580px;margin:0 auto 12px}
+.public-site .public-chips{justify-content:center}
+.public-site .public-books-grid{margin-top:10px}
+.public-site .about-title{text-align:center;max-width:800px;margin:30px auto 65px}
+.public-site .about-story{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.public-site .about-story h2{font-size:32px}
+.public-site .about-story>div:last-child>p{font-family:"Playfair Display";font-size:14px;line-height:1.75;color:#68564b}
+.public-site .about-values{display:flex;gap:10px;margin-top:23px}
+.public-site .about-values span{border:1px solid var(--line);padding:12px;flex:1;text-align:center}
+.public-site .about-values svg{margin:auto;color:var(--gold-dark)}
+.public-site .about-values b{display:block;font-size:8px;margin-top:5px}
+.public-site .about-gallery{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:10px;margin:90px 0}
+.public-site .about-gallery div{height:300px;background:url("./assets/texas-lounge-hero.png") center/cover}
+.public-site .about-gallery div:nth-child(2){background-position:80% center;margin-top:40px}
+.public-site .about-gallery div:nth-child(3){background-position:20% center}
+.public-site .about-book{background:var(--espresso);border:1px solid var(--gold);padding:45px;display:grid;grid-template-columns:1fr 140px 140px;gap:18px;align-items:center;color:#cbb9a2}
+.public-site .about-book h2{font-size:33px;color:#fff1d8}
+.public-site .about-book span{font-size:10px;line-height:1.6;display:block;max-width:500px}
+.public-site .about-book .book-cover{height:205px}
+.public-site .about-book .book-cover:last-child{transform:translateY(-15px)}
+.public-site .about-contact{margin:80px 0 0;display:grid;grid-template-columns:1fr 1fr auto;gap:45px;align-items:center}
+.public-site .about-contact h2{font-size:30px}
+.public-site .about-contact p{font-size:9px;color:var(--muted)}
+@media(max-width:1000px){
+  .public-site .public-header{gap:15px}
+  .public-site .public-header>nav button{padding:0 9px}
+  .public-site .public-header>nav button.active:after{left:9px;right:9px}
+  .public-site .public-hero h1{font-size:55px}
+  .public-site .public-menu-grid{grid-template-columns:repeat(2,1fr)}
+  .public-site .public-menu-grid.full{grid-template-columns:repeat(2,1fr)}
+  .public-site .public-book-preview{grid-template-columns:1fr}
+  .public-site .public-book-preview>div:last-child{justify-content:flex-start}
+  .public-site .public-footer{grid-template-columns:1.5fr repeat(2,1fr)}
+  .public-site .public-footer>div:nth-of-type(4),.public-site .public-footer>div:nth-of-type(5){margin-left:90px}
+  .public-site .public-events-grid{grid-template-columns:repeat(2,1fr)}
+  .public-site .public-events-grid article:last-child{display:none}
+}
+@media(max-width:720px){
+  .public-site .public-header{height:64px;padding:0 14px;gap:8px}
+  .public-site .public-brand>span{width:38px;height:38px}
+  .public-site .public-brand>b{display:none}
+  .public-site .public-header>nav,.public-site .public-header .btn{display:none}
+  .public-site .public-header>div{margin-left:auto}
+  .public-site .public-menu-btn{display:flex;width:38px;height:38px;border:1px solid #71533f;background:none;border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .public-site .public-menu-btn span{width:17px;height:1px;background:var(--gold)}
+  .public-site .public-mobile-menu{display:flex;position:fixed;z-index:100;inset:0;background:var(--cream);flex-direction:column;align-items:center;padding:45px 25px 25px}
+  .public-site .public-mobile-menu .menu-close{position:absolute;right:18px;top:15px;border:0;background:none;font-size:30px;color:var(--roast)}
+  .public-site .public-mobile-menu>p{font-size:7px;letter-spacing:.18em;color:var(--gold-dark)}
+  .public-site .public-mobile-menu>nav{display:flex;flex-direction:column;width:100%;margin:20px 0 auto}
+  .public-site .public-mobile-menu>nav button{min-height:58px;border:0;border-bottom:1px solid var(--line);background:none;font-family:"Playfair Display","Noto Serif Ethiopic";font-size:22px;text-align:left;color:var(--espresso)}
+  .public-site .public-mobile-menu>nav small{font-family:"Inter";font-size:7px;color:var(--gold-dark);margin-right:15px}
+  .public-site .public-mobile-menu>.btn{display:flex;width:100%;min-height:52px}
+  .public-site .public-hero{height:710px;min-height:0;padding:60px 20px 80px;align-items:end;background:linear-gradient(0deg,#1b100cf7 0%,#24140c9c 55%,#24140c20 100%),url("./assets/texas-lounge-hero.png") 63% center/cover}
+  .public-site .public-hero h1{font-size:43px}
+  .public-site .public-hero em{font-size:27px}
+  .public-site .public-hero>div>span{font-size:10px}
+  .public-site .public-hero>div>div{display:grid}
+  .public-site .public-hero .btn{width:100%}
+  .public-site .public-hero>small{display:none}
+  .public-site .public-wrap{width:min(100% - 28px,1220px)}
+  .public-site .promo-carousel{margin:-30px 0 55px;min-height:230px;padding:25px 20px}
+  .public-site .promo-carousel h2{font-size:25px;max-width:230px}
+  .public-site .promo-carousel>span{font-size:10px;max-width:220px}
+  .public-site .public-about-preview{grid-template-columns:1fr;margin:55px 0 75px;gap:40px}
+  .public-site .editorial-photo{height:320px;box-shadow:9px 9px 0 #d9bf8b}
+  .public-site .editorial-photo:after{display:none}
+  .public-site .public-about-preview h2,.public-site .public-heading h2,.public-site .public-visit h2{font-size:29px}
+  .public-site .public-about-preview>div:last-child>p:not(.public-kicker){font-size:13px}
+  .public-site .public-heading{margin:55px 0 17px;align-items:end}
+  .public-site .public-heading>button{font-size:0}
+  .public-site .public-heading>button svg{display:block}
+  .public-site .public-menu-grid,.public-site .public-menu-grid.full{grid-template-columns:1fr 1fr;gap:8px}
+  .public-site .menu-photo,.public-site .public-menu-grid.full .menu-photo{height:145px}
+  .public-site .public-menu-grid article>div:last-child{padding:11px}
+  .public-site .public-menu-grid h3{font-size:14px}
+  .public-site .public-menu-grid p{font-size:8px;min-height:50px}
+  .public-site .public-events-grid{grid-template-columns:1fr;gap:10px}
+  .public-site .public-events-grid article{display:grid;grid-template-columns:115px 1fr}
+  .public-site .public-events-grid article:last-child{display:grid}
+  .public-site .event-photo{height:100%;min-height:150px}
+  .public-site .public-events-grid h3{font-size:14px}
+  .public-site .public-book-preview{margin:65px -1px;padding:30px 20px;min-height:0}
+  .public-site .public-book-preview h2{font-size:28px}
+  .public-site .public-book-preview>div:last-child{gap:5px;overflow:hidden;padding:10px 0}
+  .public-site .public-book-preview .book-cover{min-width:90px;width:90px;height:145px}
+  .public-site .public-book-preview .book-cover:nth-child(even){height:160px}
+  .public-site .public-visit{grid-template-columns:1fr;gap:30px;margin:65px 0}
+  .public-site .map-placeholder{height:260px}
+  .public-site .public-footer{grid-template-columns:1fr 1fr;padding:40px 22px 22px}
+  .public-site .footer-brand{grid-column:1/-1}
+  .public-site .public-footer>div:nth-of-type(4),.public-site .public-footer>div:nth-of-type(5){margin-left:0}
+  .public-site .public-page{padding:25px 0 70px}
+  .public-site .public-page-hero{margin:20px auto 32px}
+  .public-site .public-page-hero h1,.public-site .about-title h1{font-size:35px}
+  .public-site .public-category-tabs{justify-content:flex-start;margin-inline:-14px;padding-inline:14px}
+  .public-site .public-event-detail{grid-template-columns:1fr;gap:25px}
+  .public-site .event-cover{height:330px}
+  .public-site .public-event-detail h1{font-size:32px}
+  .public-site .past-events>div{grid-template-columns:1fr}
+  .public-site .public-books-grid{grid-template-columns:1fr}
+  .public-site .public-book-detail{grid-template-columns:110px 1fr}
+  .public-site .public-book-detail>.book-cover{height:175px}
+  .public-site .public-library{margin-inline:-1px}
+  .public-site .about-title{margin:20px 0 40px}
+  .public-site .about-story{grid-template-columns:1fr;gap:45px}
+  .public-site .about-image-main{height:360px;box-shadow:9px 9px 0 #d9bf8b}
+  .public-site .about-values{flex-direction:column}
+  .public-site .about-values span{display:flex;align-items:center;gap:9px;text-align:left}
+  .public-site .about-values svg{margin:0}
+  .public-site .about-values b{margin:0}
+  .public-site .about-gallery{margin:65px 0;grid-template-columns:1fr 1fr}
+  .public-site .about-gallery div{height:220px}
+  .public-site .about-gallery div:first-child{grid-column:1/-1}
+  .public-site .about-gallery div:nth-child(2){margin-top:0}
+  .public-site .about-book{padding:28px 18px;grid-template-columns:1fr 95px}
+  .public-site .about-book>div{grid-column:1/-1}
+  .public-site .about-book .book-cover{height:155px}
+  .public-site .about-contact{grid-template-columns:1fr;gap:15px;margin-top:60px}
+  .public-site .about-contact .btn{width:100%}
+}

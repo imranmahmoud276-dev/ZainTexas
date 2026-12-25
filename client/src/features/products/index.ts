@@ -13,6 +13,10 @@
  * - Every product needs English name (name) and Amharic name (nameAm).
  * - Deactivate products (active = false) instead of hard-deleting so past orders stay intact.
  * - Start with mock data until Imran finishes schema + auth setup.
+ *
+ * Done so far:
+ * - api/productsApi.ts  fetchPublicMenu() for the public Menu page (mock)
  */
 
-export {}
+export { fetchPublicMenu } from './api/productsApi'
+export type { MenuItem, ProductCategory } from './types/product.types'
