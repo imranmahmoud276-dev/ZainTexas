@@ -15,8 +15,8 @@
  * - Start with mock data until Imran finishes schema + auth setup.
  *
  * Done so far:
- * - api/productsApi.ts  fetchPublicMenu() for the public Menu page (mock)
+ * - api/productsApi.ts  fetchPublicMenu() for the menu on the public website (sample data)
  */
 
-export { fetchPublicMenu } from './api/productsApi'
+export { fetchPublicMenu, MENU_IS_SAMPLE } from './api/productsApi'
 export type { MenuItem, ProductCategory } from './types/product.types'

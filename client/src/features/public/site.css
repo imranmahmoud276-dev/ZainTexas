@@ -1,0 +1,48 @@
+/* Look of the public website. Everything is scoped to .zt-site so the staff app is not affected. */
+.zt-site {
+  --zt-paper: #f8f5e9;
+  --zt-ink: #292c20;
+  --zt-tomato: #783b2b;
+  --zt-forest: #303a29;
+  color-scheme: light;
+  font-family: 'DM Sans', 'Noto Sans Ethiopic', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.zt-site .font-display { font-family: 'Newsreader', 'Noto Serif Ethiopic', Georgia, serif; }
+.zt-site .bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.12' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+}
+.zt-site :where(a, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+html:has(.zt-site) { scroll-behavior: smooth; }
+
+/* Amharic letters are wider and taller, so big headings get smaller type and more line height. */
+.am-big:lang(am) { font-size: clamp(2.2rem, 5vw, 5.4rem); line-height: 1.2; letter-spacing: 0; }
+.am-mid:lang(am) { font-size: clamp(2rem, 4vw, 4.2rem); line-height: 1.25; letter-spacing: 0; }
+.zt-site:lang(am) em { font-style: normal; }
+
+/* Opening: the lights of the shop come on, we walk to the open door, and the room appears. Plays once. */
+.hero-door { animation: zt-door-fade .9s 3.5s ease-in forwards; pointer-events: none; }
+.hero-door img { transform-origin: 22.7% 60%; animation: zt-lights 1.5s linear, zt-walk 2.6s 1.8s cubic-bezier(.5, 0, .75, .6) forwards; }
+.hero-room { animation: zt-settle 2.6s 3.5s cubic-bezier(.15, .7, .2, 1) backwards; }
+.hero-text > * { animation: zt-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+.hero-text > :nth-child(2) { animation-delay: .12s; }
+.hero-text > :nth-child(3) { animation-delay: .24s; }
+.hero-text > :nth-child(4) { animation-delay: .36s; }
+@keyframes zt-door-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes zt-lights { 0%, 14% { filter: brightness(.16); } 15%, 20% { filter: brightness(.95); } 21%, 34% { filter: brightness(.25); } 35%, 39% { filter: brightness(1.1); } 40%, 50% { filter: brightness(.4); } 51% { filter: brightness(1.3); } 100% { filter: none; } }
+@keyframes zt-walk { to { transform: translate(27%, -34%) scale(3); } }
+@keyframes zt-settle { from { transform: scale(1.14); } }
+@keyframes zt-rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Sections arrive once as they are scrolled to. */
+.reveal-on:not(.reveal-list):not(.reveal-in), .reveal-list.reveal-on:not(.reveal-in) > * { opacity: 0; }
+.reveal-in:not(.reveal-list) { animation: zt-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+.reveal-in .push { animation: zt-settle 1.8s cubic-bezier(.2, .7, .2, 1) backwards; }
+.reveal-list.reveal-in > * { animation: zt-rise .7s calc(var(--i) * 90ms) cubic-bezier(.2, .8, .2, 1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zt-site *, .zt-site *::before, .zt-site *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html:has(.zt-site) { scroll-behavior: auto; }
+}

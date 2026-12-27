@@ -1,24 +1,23 @@
 /**
  * Owner: AnbuHabib
- * Scope: Public website (not in the README yet). No login needed.
- * Design source: Figma Make "Texas Coffee POS App", public site pages.
+ * Scope: Public website (not in the README yet). No login needed, and no server needed for the first launch.
+ * Design source: Figma Make "Coffeehouse Bookshelf Website".
  *
- * Routes (PublicSite.tsx):
- *   /              HomePage         hero, promotions, story, menu highlights, events, book corner, visit us
- *   /menu          MenuPage         read-only menu with category tabs (data: features/products fetchPublicMenu)
- *   /events        EventsPage       upcoming + past events
- *   /events/:id    EventDetailPage  add to calendar, share
- *   /books         BooksPage        from features/books (public shelf)
- *   /about         AboutPage
- * "Sign in" goes to /login, which belongs to auth (Imran).
+ * PublicSite.tsx mounts one page (pages/SitePage.tsx): opening, visit us, bookshelf with reservations, menu.
  *
  * Files:
- * - PublicLayout.tsx    header, EN/አማ toggle, mobile menu, footer; loads fonts and public-site.css
- * - public-site.css     Figma styles, scoped under .public-site so they don't leak into the staff app
- * - components/         ui.tsx (Button, Badge, Search, BookCover, ...), EventGrid.tsx
- * - data/               mock promotions, events and shop info until their APIs exist
+ * - pages/SitePage.tsx  the page
+ * - site.css            its look, scoped to .zt-site so it doesn't leak into the staff app
+ * - assets/site/        photos
+ * - data/siteText.ts    every word, in English and Amharic
+ * - data/siteInfo.ts    phone and opening hours (sample hours: HOURS_ARE_SAMPLE)
+ * - data/books.ts       sample books; fetchShelf() is the one place to change when books come from the database
+ * The menu comes from features/products fetchPublicMenu() (sample menu: MENU_IS_SAMPLE).
  *
- * To show it, Imran mounts it in App.tsx:  <Route path="/*" element={<PublicSite />} />
+ * Waiting for the server:
+ * - "Staff sign in" is not linked yet. /login still works.
+ * - Events pages (pages/EventsPage.tsx, EventDetailPage.tsx) load /api/events, so they are not routed yet.
+ * - Reservations stay on the reader's phone and reach the shop by text message.
  */
 
 export { default as PublicSite } from './PublicSite'

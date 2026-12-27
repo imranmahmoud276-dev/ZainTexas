@@ -13,7 +13,7 @@
  * - types/        book.types.ts
  *
  * Routes for Imran to add in App.tsx:
- *   public:  already routed at /books by PublicSite (features/public)
+ *   public:  not routed for now, the website shows sample books (features/public/data/books.ts)
  *   owner:   <Route path="books" element={<BooksAdminPage />} />   inside /app, behind RequireRole OWNER
  */
 

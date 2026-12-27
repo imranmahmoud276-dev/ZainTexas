@@ -2,7 +2,7 @@
  * Public website styles, copied from the Figma Make export ("Texas Coffee POS App").
  * Only the rules the public pages use are kept, and every selector is scoped
  * under .public-site so nothing leaks into the staff app.
- * Fonts are loaded by PublicLayout.tsx.
+ * Used by the Events and Books pages, which are not routed yet.
  */
 @layer base {
   .public-site,.public-site *{box-sizing:border-box}
