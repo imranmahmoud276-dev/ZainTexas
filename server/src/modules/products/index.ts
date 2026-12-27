@@ -2,10 +2,13 @@
  * Owner: AnbuHabib
  * Scope: Products module (Phase 1)
  *
- * Expected files:
- * - products.routes.ts   GET /api/products, POST /api/products, PATCH /api/products/:id
- * - products.controller.ts
- * - products.service.ts
+ * Files:
+ * - products.routes.ts      signed in: GET /api/products (active products, for the POS)
+ *                           owner:     GET /api/products/admin, POST /api/products,
+ *                                      PATCH /api/products/:id, GET /api/products/:id/price-history
+ * - products.controller.ts  input validation
+ * - products.service.ts     database access and audit log
+ * - products.types.ts
  *
  * Critical Rules:
  * - All authenticated users can read active products (for POS).
@@ -14,4 +17,4 @@
  * - Soft-deactivate (active = false) instead of hard-deleting.
  */
 
-export {}
+export { default as productsRouter } from './products.routes'

@@ -2,21 +2,24 @@
  * Owner: AnbuHabib
  * Scope: Products & Editable Prices (Phase 1)
  *
- * Expected files:
- * - pages/        ProductsPage.tsx
- * - components/   ProductForm.tsx, ProductList.tsx
- * - api/          productsApi.ts
+ * Files:
+ * - pages/        ProductsPage.tsx  OWNER only (list incl. hidden, add, edit, change price, hide/show)
+ * - components/   ProductForm.tsx, ProductList.tsx, PricePanel.tsx (new price + price history)
+ * - api/          productsApi.ts    owner calls to /api/products, and fetchPublicMenu() for the
+ *                                   menu on the public website (sample data)
  * - types/        product.types.ts
+ * - text.ts       English and Amharic words for these pages
+ * - money.ts      birr <-> santim
+ *
+ * Route for Imran to add in App.tsx:
+ *   <Route path="products" element={<ProductsPage />} />   inside /app, behind RequireRole OWNER
  *
  * Requirements & Rules:
  * - Prices must NEVER be hard-coded; only OWNER can create/edit/deactivate products & prices.
  * - Every product needs English name (name) and Amharic name (nameAm).
  * - Deactivate products (active = false) instead of hard-deleting so past orders stay intact.
- * - Start with mock data until Imran finishes schema + auth setup.
- *
- * Done so far:
- * - api/productsApi.ts  fetchPublicMenu() for the menu on the public website (sample data)
  */
 
 export { fetchPublicMenu, MENU_IS_SAMPLE } from './api/productsApi'
-export type { MenuItem, ProductCategory } from './types/product.types'
+export { default as ProductsPage } from './pages/ProductsPage'
+export type { MenuItem, Product, ProductCategory } from './types/product.types'

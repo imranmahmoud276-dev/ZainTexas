@@ -1,4 +1,5 @@
-import type { MenuItem } from '../types/product.types'
+import { api } from '../../../shared/api/http'
+import type { MenuItem, PriceChange, Product, ProductInput } from '../types/product.types'
 
 /**
  * Sample items and prices until the owner sends the real menu.
@@ -38,3 +39,30 @@ export async function fetchPublicMenu(): Promise<MenuItem[]> {
 
 /** Set to false once the real menu is in: the website then drops its "sample" labels. */
 export const MENU_IS_SAMPLE = true
+
+// ----- Owner only -----
+
+/** Every product, including hidden ones. */
+export async function fetchAllProducts(): Promise<Product[]> {
+  const { data } = await api.get<Product[]>('/products/admin')
+  return data
+}
+
+export async function createProduct(input: ProductInput): Promise<Product> {
+  const { data } = await api.post<Product>('/products', input)
+  return data
+}
+
+/** Send only what changed, so an old screen can't undo a price set on another phone. */
+export async function updateProduct(
+  id: string,
+  changes: Partial<ProductInput> & { active?: boolean },
+): Promise<Product> {
+  const { data } = await api.patch<Product>(`/products/${encodeURIComponent(id)}`, changes)
+  return data
+}
+
+export async function fetchPriceHistory(id: string): Promise<PriceChange[]> {
+  const { data } = await api.get<PriceChange[]>(`/products/${encodeURIComponent(id)}/price-history`)
+  return data
+}
