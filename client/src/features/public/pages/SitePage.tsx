@@ -4,6 +4,7 @@ import { setAppLanguage } from '../../../i18n'
 import { fetchPublicMenu, MENU_IS_SAMPLE, type MenuItem, type ProductCategory } from '../../products'
 import { fetchShelf, otherBook, suggestions, type SiteBook as Book } from '../data/books'
 import { HOURS_ARE_SAMPLE, hours, PHONE, PHONE_TEXT } from '../data/siteInfo'
+import favicon from '../assets/site/favicon.png'
 import { both, text, type Both, type Lang } from '../data/siteText'
 import { useLoad } from '../useLoad'
 import '../site.css'
@@ -97,6 +98,13 @@ export default function SitePage() {
   useReveal(lang, `${menuState.status} ${shelfState.status}`)
 
   useLayoutEffect(() => { document.documentElement.lang = lang; document.title = 'Zaintexas Coffee House | Werabe, Ethiopia' }, [lang])
+
+  // The ZT logo in the browser tab. client/index.html (Imran) still names the starter icon.
+  useLayoutEffect(() => {
+    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]') ?? document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon' }))
+    icon.type = 'image/png'
+    icon.href = favicon
+  }, [])
 
   // Opening a link such as #menu goes to that section once the page, its data and its fonts are in place.
   useEffect(() => {
