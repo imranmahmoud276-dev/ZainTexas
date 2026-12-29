@@ -53,8 +53,14 @@ export default function AppLayout() {
           <NavLink to="/app" end className={navClass}>
             {t('nav.workspace')}
           </NavLink>
+          <NavLink to="/app/expenses" className={navClass}>
+            {t('nav.expenses')}
+          </NavLink>
           {user?.role === 'OWNER' && (
             <>
+              <NavLink to="/app/products" className={navClass}>
+                {t('nav.products')}
+              </NavLink>
               <NavLink to="/app/books" className={navClass}>
                 {t('nav.books')}
               </NavLink>

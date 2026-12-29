@@ -34,12 +34,18 @@
   },
   "nav": {
     "workspace": "Workspace",
+    "expenses": "Expenses",
+    "products": "Products",
     "books": "Books",
     "employees": "Employees"
   },
   "home": {
     "welcome": "Welcome, {{name}}",
     "signedInAs": "Signed in as",
+    "expensesTitle": "Expenses",
+    "expensesDesc": "Record what the shop spends, and see the list.",
+    "productsTitle": "Products & Prices",
+    "productsDesc": "Add or edit products, change prices, or hide items.",
     "booksTitle": "Book Reading Corner",
     "booksDesc": "Add, edit, or hide books on the public shelf.",
     "employeesTitle": "Employees & Approvals",
