@@ -232,42 +232,44 @@ async function main() {
     })
   }
 
-  // Dev-only sample accounts (change or disable before production).
-  const ownerPassword = process.env.SEED_OWNER_PASSWORD || 'nabrim123'
-  const staffPassword = process.env.SEED_STAFF_PASSWORD || 'StaffDev123!'
+  // Dev-only sample accounts (skipped in production unless explicit credentials are provided).
+  const isProd = process.env.NODE_ENV === 'production'
+  const ownerPassword = process.env.SEED_OWNER_PASSWORD || (isProd ? '' : 'nabrim123')
+  const staffPassword = process.env.SEED_STAFF_PASSWORD || (isProd ? '' : 'StaffDev123!')
 
-  const [ownerHash, staffHash] = await Promise.all([
-    bcrypt.hash(ownerPassword, 10),
-    bcrypt.hash(staffPassword, 10),
-  ])
+  if (ownerPassword) {
+    const ownerHash = await bcrypt.hash(ownerPassword, 10)
+    await prisma.user.upsert({
+      where: { username: 'NABRIM' },
+      update: {},
+      create: {
+        name: 'Shop Owner',
+        username: 'NABRIM',
+        phone: '0911000001',
+        passwordHash: ownerHash,
+        role: 'OWNER',
+        status: 'ACTIVE',
+        active: true,
+      },
+    })
+  }
 
-  await prisma.user.upsert({
-    where: { username: 'NABRIM' },
-    update: { name: 'Shop Owner', role: 'OWNER', status: 'ACTIVE', active: true },
-    create: {
-      name: 'Shop Owner',
-      username: 'NABRIM',
-      phone: '0911000001',
-      passwordHash: ownerHash,
-      role: 'OWNER',
-      status: 'ACTIVE',
-      active: true,
-    },
-  })
-
-  await prisma.user.upsert({
-    where: { username: 'staff' },
-    update: { name: 'Counter Staff', role: 'EMPLOYEE', status: 'ACTIVE', active: true },
-    create: {
-      name: 'Counter Staff',
-      username: 'staff',
-      phone: '0911000002',
-      passwordHash: staffHash,
-      role: 'EMPLOYEE',
-      status: 'ACTIVE',
-      active: true,
-    },
-  })
+  if (staffPassword) {
+    const staffHash = await bcrypt.hash(staffPassword, 10)
+    await prisma.user.upsert({
+      where: { username: 'staff' },
+      update: {},
+      create: {
+        name: 'Counter Staff',
+        username: 'staff',
+        phone: '0911000002',
+        passwordHash: staffHash,
+        role: 'EMPLOYEE',
+        status: 'ACTIVE',
+        active: true,
+      },
+    })
+  }
 
   const seedProducts = [
     {

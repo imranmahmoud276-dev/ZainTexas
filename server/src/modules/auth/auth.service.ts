@@ -47,11 +47,18 @@ async function hasIdentifierConflict(
   if (phone) {
     checks.push({ phone }, { username: { equals: phone, mode: 'insensitive' } })
   }
-  const existing = await tx.user.findFirst({
+  const candidates = await tx.user.findMany({
     where: { OR: checks },
-    select: { id: true },
+    select: { username: true, phone: true },
   })
-  return existing !== null
+  const lowerUsername = username.toLowerCase()
+  const lowerPhone = phone?.toLowerCase()
+  return candidates.some(
+    (u) =>
+      u.username.toLowerCase() === lowerUsername ||
+      u.phone === username ||
+      (phone !== undefined && (u.phone === phone || u.username.toLowerCase() === lowerPhone)),
+  )
 }
 
 export async function login(identifier: string, password: string): Promise<LoginResult> {
