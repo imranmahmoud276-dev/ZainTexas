@@ -35,13 +35,38 @@ export type LoginResult =
   | { ok: true; data: LoginResponseDto }
   | { ok: false; reason: 'invalid' | 'pending' | 'disabled' }
 
+async function hasIdentifierConflict(
+  tx: Prisma.TransactionClient,
+  username: string,
+  phone?: string,
+): Promise<boolean> {
+  const checks: Prisma.UserWhereInput[] = [
+    { username: { equals: username, mode: 'insensitive' } },
+    { phone: username },
+  ]
+  if (phone) {
+    checks.push({ phone }, { username: { equals: phone, mode: 'insensitive' } })
+  }
+  const existing = await tx.user.findFirst({
+    where: { OR: checks },
+    select: { id: true },
+  })
+  return existing !== null
+}
+
 export async function login(identifier: string, password: string): Promise<LoginResult> {
   const cleanId = identifier.trim()
-  const user = await prisma.user.findFirst({
+  const candidates = await prisma.user.findMany({
     where: {
       OR: [{ username: { equals: cleanId, mode: 'insensitive' } }, { phone: cleanId }],
     },
+    orderBy: { createdAt: 'asc' },
   })
+
+  const user =
+    candidates.find((u) => u.username === cleanId) ??
+    candidates.find((u) => u.phone === cleanId) ??
+    candidates.find((u) => u.username.toLowerCase() === cleanId.toLowerCase())
 
   if (!user) return { ok: false, reason: 'invalid' }
 
@@ -63,10 +88,13 @@ export async function login(identifier: string, password: string): Promise<Login
 export async function setupOwner(input: RegisterInput): Promise<{ ok: true; data: LoginResponseDto } | { ok: false; reason: 'owner_exists' | 'duplicate' }> {
   const passwordHash = await bcrypt.hash(input.password, 10)
   try {
-    const user = await prisma.$transaction(async (tx) => {
+    const outcome = await prisma.$transaction(async (tx) => {
       const existingOwners = await tx.user.count({ where: { role: 'OWNER' } })
-      if (existingOwners > 0) return null
-      return tx.user.create({
+      if (existingOwners > 0) return { ok: false as const, reason: 'owner_exists' as const }
+      if (await hasIdentifierConflict(tx, input.username, input.phone)) {
+        return { ok: false as const, reason: 'duplicate' as const }
+      }
+      const user = await tx.user.create({
         data: {
           name: input.name,
           username: input.username,
@@ -77,13 +105,14 @@ export async function setupOwner(input: RegisterInput): Promise<{ ok: true; data
           active: true,
         },
       })
+      return { ok: true as const, user }
     })
-    if (!user) return { ok: false, reason: 'owner_exists' }
+    if (!outcome.ok) return outcome
     return {
       ok: true,
       data: {
-        token: signUserToken(user),
-        user: toAuthUserDto(user),
+        token: signUserToken(outcome.user),
+        user: toAuthUserDto(outcome.user),
       },
     }
   } catch (err) {
@@ -97,17 +126,23 @@ export async function setupOwner(input: RegisterInput): Promise<{ ok: true; data
 export async function registerEmployee(input: RegisterInput): Promise<{ ok: true; user: AuthUserDto } | { ok: false; reason: 'duplicate' }> {
   const passwordHash = await bcrypt.hash(input.password, 10)
   try {
-    const user = await prisma.user.create({
-      data: {
-        name: input.name,
-        username: input.username,
-        phone: input.phone ?? null,
-        passwordHash,
-        role: 'EMPLOYEE',
-        status: 'PENDING',
-        active: false,
-      },
+    const user = await prisma.$transaction(async (tx) => {
+      if (await hasIdentifierConflict(tx, input.username, input.phone)) {
+        return null
+      }
+      return tx.user.create({
+        data: {
+          name: input.name,
+          username: input.username,
+          phone: input.phone ?? null,
+          passwordHash,
+          role: 'EMPLOYEE',
+          status: 'PENDING',
+          active: false,
+        },
+      })
     })
+    if (!user) return { ok: false, reason: 'duplicate' }
     return { ok: true, user: toAuthUserDto(user) }
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
